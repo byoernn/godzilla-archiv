@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Godzilla Archiv – alle Filme 1954 bis heute</title>
+<meta name="description" content="Alle Godzilla-Filme von 1954 bis heute, mit Fassungen vom Internet Archive: Original, Colorized, SUB und DUB.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦖</text></svg>">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="site wrap">
+  <div class="brand"><h1>GODZILLA <span>ARCHIV</span></h1><div class="ja">ゴジラ 1954 – heute</div></div>
+  <p class="lead">Alle Godzilla-Filme, chronologisch sortiert. Wähle einen Film. Auf der nächsten Seite stellst du Bild (Original oder Colorized) und Sprache (SUB oder DUB) ein. Die Videos kommen direkt vom Internet Archive (archive.org).</p>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <input class="search" id="q" type="search" placeholder="Film suchen … (z. B. Mothra, 1984, Kong)" aria-label="Film suchen">
+    <div class="chips" id="filters" role="group" aria-label="Filter">
+      <span class="chip" data-f="sub" aria-pressed="false">SUB</span>
+      <span class="chip" data-f="dub" aria-pressed="false">DUB</span>
+      <span class="chip" data-f="color" aria-pressed="false">Colorized</span>
+      <span class="chip" data-f="de" aria-pressed="false">Deutsch</span>
+    </div>
+    <span class="count" id="count"></span>
+  </div>
+</div>
+
+<main class="wrap">
+  <ol class="list" id="list"></ol>
+</main>
+
+<footer class="wrap">
+  Alle Videos werden vom <a href="https://archive.org">Internet Archive</a> gestreamt und sind dort von Nutzern hochgeladen. Diese Seite hostet keine Filme, sie verlinkt nur. Verfügbarkeit und Qualität hängen vom jeweiligen Upload ab.
+</footer>
+
+<script src="films.js"></script>
+<script src="common.js"></script>
+<script>
+const list = document.getElementById('list');
+const q = document.getElementById('q');
+const active = new Set();
+
+function badgeHtml(f) {
+  const { langs, pics } = availability(f);
+  const out = [];
+  if (langs.has('sub')) out.push('<span class="b sub">SUB</span>');
+  if (langs.has('dub')) out.push('<span class="b dub">DUB</span>');
+  if (langs.has('en')) out.push('<span class="b en">EN</span>');
+  if (langs.has('de')) out.push('<span class="b de">DE</span>');
+  if (langs.has('ja') && !langs.has('sub')) out.push('<span class="b ja">JP</span>');
+  if (pics.has('color')) out.push('<span class="b color">Colorized</span>');
+  if (pics.has('bw')) out.push('<span class="b bw">S/W</span>');
+  return out.join('');
+}
+
+function render() {
+  const term = q.value.trim().toLowerCase();
+  const films = sortedFilms().filter(f => {
+    const { langs, pics } = availability(f);
+    for (const a of active) {
+      if (a === 'color' ? !pics.has('color') : !langs.has(a)) return false;
+    }
+    if (!term) return true;
+    return (f.title + ' ' + f.title_ja + ' ' + f.year + ' ' + f.era).toLowerCase().includes(term);
+  });
+  let html = '', decade = null;
+  for (const f of films) {
+    const d = Math.floor(f.year / 10) * 10;
+    if (d !== decade) { decade = d; html += `<li class="decade">${d}er</li>`; }
+    const th = filmThumb(f);
+    html += `<li><a class="film" href="watch.html?film=${encodeURIComponent(f.id)}">
+      <div class="yr">${f.year}</div>
+      <div class="th" style="background-image:url('${th.replace(/'/g, '%27')}')" role="img" aria-label=""></div>
+      <div><h2>${esc(f.title)}</h2><div class="sub">${esc(f.title_ja)} · ${esc(f.era)}</div></div>
+      <div class="badges">${badgeHtml(f)}</div>
+    </a></li>`;
+  }
+  list.innerHTML = html || '<li class="empty">Kein Film passt zur Suche.</li>';
+  document.getElementById('count').textContent = films.length + ' von ' + window.FILMS.length + ' Filmen';
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  const f = c.dataset.f;
+  active.has(f) ? active.delete(f) : active.add(f);
+  c.setAttribute('aria-pressed', active.has(f));
+  render();
+});
+q.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>

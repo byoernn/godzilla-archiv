@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anschauen – Godzilla Archiv</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦖</text></svg>">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="index.html">← Alle Filme</a>
+  <h1 class="wtitle" id="title">…</h1>
+  <div class="wmeta" id="meta"></div>
+
+  <div class="controls">
+    <div class="ctrl"><label>Bild</label><div class="seg" id="pic"></div></div>
+    <div class="ctrl"><label>Sprache</label><div class="seg" id="lang"></div></div>
+    <div class="ctrl"><label>Quelle</label><select id="src" aria-label="Quelle"></select></div>
+    <div class="ctrl"><label>Untertitel</label><select id="subs" aria-label="Untertitel"></select></div>
+  </div>
+
+  <div class="player" id="player"></div>
+
+  <div class="below">
+    <button class="btn" id="mode" type="button">archive.org-Player verwenden</button>
+    <a class="btn" id="open" target="_blank" rel="noopener">Auf archive.org öffnen ↗</a>
+    <a class="btn" id="dl" target="_blank" rel="noopener">Videodatei ↗</a>
+    <span style="flex:1"></span>
+    <a class="btn" id="prev">← Vorheriger</a>
+    <a class="btn" id="next">Nächster →</a>
+  </div>
+  <div class="srcinfo" id="info"></div>
+</main>
+<footer class="wrap">
+  Videos werden direkt vom <a href="https://archive.org">Internet Archive</a> gestreamt. Wenn ein Video nicht startet, probiere den archive.org-Player oder eine andere Quelle.
+</footer>
+
+<script src="films.js"></script>
+<script src="common.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const films = sortedFilms();
+const idx = Math.max(0, films.findIndex(f => f.id === params.get('film')));
+const film = films[idx];
+let state = { pic: params.get('pic'), lang: params.get('lang'), src: +(params.get('src') || 0), sub: params.get('sub'), embed: false };
+
+document.title = film.title + ' (' + film.year + ') – Godzilla Archiv';
+document.getElementById('title').textContent = film.title;
+document.getElementById('meta').textContent = film.year + ' · ' + film.title_ja + ' · ' + film.era;
+const prev = films[idx - 1], next = films[idx + 1];
+const pEl = document.getElementById('prev'), nEl = document.getElementById('next');
+if (prev) { pEl.href = 'watch.html?film=' + prev.id; pEl.title = prev.title; } else pEl.style.visibility = 'hidden';
+if (next) { nEl.href = 'watch.html?film=' + next.id; nEl.title = next.title; } else nEl.style.visibility = 'hidden';
+
+const pics = PIC_ORDER.filter(p => film.sources.some(s => s.pic === p));
+const langsAll = LANG_ORDER.filter(l => film.sources.some(s => s.lang === l));
+if (!pics.includes(state.pic)) state.pic = pics[0];
+
+function matching() { return film.sources.filter(s => s.pic === state.pic && s.lang === state.lang); }
+function fixLang() {
+  const ok = LANG_ORDER.filter(l => film.sources.some(s => s.pic === state.pic && s.lang === l));
+  if (!ok.includes(state.lang)) state.lang = ok[0];
+  const m = matching();
+  if (!(state.src >= 0 && state.src < m.length)) state.src = 0;
+}
+
+function seg(el, keys, labels, current, enabled, onPick) {
+  el.innerHTML = '';
+  keys.forEach(k => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = labels[k].label; b.title = labels[k].long || labels[k].label;
+    b.setAttribute('aria-pressed', k === current);
+    b.disabled = !enabled(k);
+    b.onclick = () => onPick(k);
+    el.appendChild(b);
+  });
+}
+
+function fmtSize(n) { return n > 1e9 ? (n / 1e9).toFixed(1) + ' GB' : Math.round(n / 1e6) + ' MB'; }
+
+function render(keepTime) {
+  fixLang();
+  seg(document.getElementById('pic'), pics, PICS, state.pic, () => true, p => { state.pic = p; state.src = 0; state.sub = null; render(); });
+  seg(document.getElementById('lang'), langsAll, LANGS, state.lang,
+      l => film.sources.some(s => s.pic === state.pic && s.lang === l),
+      l => { state.lang = l; state.src = 0; state.sub = null; render(); });
+
+  const m = matching();
+  const srcSel = document.getElementById('src');
+  srcSel.innerHTML = m.map((s, i) => `<option value="${i}" ${i === state.src ? 'selected' : ''}>${i + 1}. ${esc(s.note)}</option>`).join('');
+  srcSel.onchange = () => { state.src = +srcSel.value; state.sub = null; render(); };
+  const s = m[state.src];
+
+  // Untertitel
+  const subSel = document.getElementById('subs');
+  const tl = { eng: 'Englisch', jpn: 'Japanisch', cc: 'Englisch (CC)' };
+  if (state.sub === null || (state.sub !== 'off' && !s.tracks.some(t => t.lang === state.sub))) {
+    state.sub = (state.lang === 'sub' || state.lang === 'ja') && s.tracks.some(t => t.lang === 'eng') ? 'eng' : 'off';
+  }
+  subSel.innerHTML = '<option value="off">Aus</option>' + s.tracks.map(t => `<option value="${t.lang}" ${t.lang === state.sub ? 'selected' : ''}>${tl[t.lang] || t.lang}</option>`).join('');
+  if (state.sub === 'off') subSel.value = 'off';
+  subSel.disabled = !s.tracks.length || state.embed;
+  if (!s.tracks.length) subSel.innerHTML = `<option>${state.lang === 'sub' ? 'Im Bild eingebrannt' : 'Keine separaten'}</option>`;
+  subSel.onchange = () => { state.sub = subSel.value; applySubs(); updateUrl(); };
+
+  // Player
+  const player = document.getElementById('player');
+  const poster = s.thumb ? archiveUrl(s.item, s.thumb) : '';
+  const streamUrl = archiveUrl(s.item, s.stream);
+  if (state.embed) {
+    player.innerHTML = `<iframe src="${embedUrl(s.item, s.file)}" allow="fullscreen; autoplay" allowfullscreen title="archive.org-Player"></iframe>`;
+  } else {
+    const t = keepTime ? (player.querySelector('video') || {}).currentTime || 0 : 0;
+    player.innerHTML = '';
+    const v = document.createElement('video');
+    v.controls = true; v.preload = 'metadata'; v.playsInline = true;
+    if (poster) v.poster = poster;
+    v.src = streamUrl;
+    s.tracks.forEach(tr => {
+      const el = document.createElement('track');
+      el.kind = 'subtitles'; el.src = tr.src; el.srclang = tr.lang === 'jpn' ? 'ja' : 'en';
+      el.label = tl[tr.lang] || tr.lang;
+      v.appendChild(el);
+    });
+    v.addEventListener('loadedmetadata', () => { if (t) v.currentTime = t; applySubs(); });
+    v.addEventListener('error', () => {
+      const msg = document.createElement('div'); msg.className = 'msg';
+      msg.innerHTML = `<div>Dieses Video lässt sich hier gerade nicht abspielen.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <button class="btn primary" type="button" id="fb">archive.org-Player versuchen</button>
+        ${m.length > 1 ? '<button class="btn" type="button" id="nx">Andere Quelle</button>' : ''}</div>`;
+      player.appendChild(msg);
+      msg.querySelector('#fb').onclick = () => { state.embed = true; render(); };
+      const nx = msg.querySelector('#nx'); if (nx) nx.onclick = () => { state.src = (state.src + 1) % m.length; render(); };
+    });
+    player.appendChild(v);
+    applySubs();
+  }
+  document.getElementById('mode').textContent = state.embed ? 'Eigenen Player verwenden' : 'archive.org-Player verwenden';
+  document.getElementById('mode').onclick = () => { state.embed = !state.embed; render(); };
+  document.getElementById('open').href = detailsUrl(s.item);
+  document.getElementById('dl').href = streamUrl;
+
+  const hint = state.embed && s.tracks.length ? ' Hinweis: Im archive.org-Player können bei Sammlungen falsche Untertitel erscheinen. Für die richtigen Untertitel nimm den eigenen Player.' : '';
+  document.getElementById('info').innerHTML =
+    `<b>${esc(PICS[s.pic].label)} · ${esc(LANGS[s.lang].long)}</b><br>` +
+    `Quelle: <a href="${detailsUrl(s.item)}" target="_blank" rel="noopener">${esc(s.title || s.item)}</a><br>` +
+    `Datei: <code>${esc(s.file)}</code> · ca. ${s.min} Min. · ${fmtSize(s.size)}` + esc(hint);
+  updateUrl();
+}
+
+function applySubs() {
+  const v = document.querySelector('#player video'); if (!v) return;
+  for (const tt of v.textTracks) {
+    const want = state.sub !== 'off' && (tt.label === ({ eng: 'Englisch', jpn: 'Japanisch', cc: 'Englisch (CC)' }[state.sub]));
+    tt.mode = want ? 'showing' : 'disabled';
+  }
+}
+function updateUrl() {
+  const p = new URLSearchParams({ film: film.id, pic: state.pic, lang: state.lang });
+  if (state.src) p.set('src', state.src);
+  history.replaceState(null, '', '?' + p.toString());
+}
+render();
+</script>
+</body>
+</html>
