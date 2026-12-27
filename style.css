@@ -92,3 +92,85 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
   .film .th{display:none}
   .badges{justify-content:flex-start;max-width:none}
 }
+.tabs,.rail,.kaiju-links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tabs{margin-top:22px}
+.tabs button{font-weight:650;font-size:15px;padding:10px 18px}
+.rail{margin-top:22px}
+.rail button{min-width:40px;min-height:40px}
+.rail select,.toolbar select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;max-width:100%}
+.cast,.kaiju-links a{font-size:13px;color:var(--accent2);margin-top:6px}
+#guide,.branch p,.route{color:var(--muted);font-size:14px;line-height:1.55}
+.placeholder{display:grid;place-items:center;color:var(--accent2);letter-spacing:5px}
+img.th{object-fit:cover}
+.b.pending{color:#ffd39e;background:#36291f}
+.kaiju-links{margin-bottom:18px}
+.route{margin:10px 0}
+.route b{color:var(--text)}
+.route a{color:var(--accent)}
+#player .external{padding:18px;text-align:center;max-width:520px;line-height:1.6}
+#player:has(.external){display:grid;place-items:center;height:auto;min-height:220px;aspect-ratio:auto}
+@media(max-width:760px){
+ .toolbar{position:static}
+ .tabs button,.toolbar button{font-size:13px;padding:9px}
+ .toolbar .search{flex-basis:100%}
+ .rail .count{margin-left:0}
+ .film h2{overflow-wrap:anywhere}
+}
+[hidden]{display:none!important}
+header.site{padding-inline:20px}
+.rail select,.toolbar select{width:auto}
+@media(max-width:760px){
+ header.site{padding-block:20px 14px}
+ .brand{gap:4px 12px}
+ .brand .ja{font-size:13px}
+ .lead{font-size:14px;margin-top:8px}
+ .tabs{margin-top:12px}
+ .rail{margin-top:12px}
+ .rail select{flex:1;min-width:calc(100% - 100px)}
+ .toolbar .search{flex:1 1 155px;min-width:0;font-size:14px;padding-inline:10px}
+ .toolbar select{max-width:42%}
+ .toolbar .chips{gap:4px}
+ .toolbar button{font-size:12px;padding:8px 7px}
+}
+.mapbar,.mapbar nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mapbar{margin-bottom:20px}
+.mapbar select{width:auto;max-width:100%}
+.mapbar a{color:var(--accent2);text-underline-offset:4px;font-size:14px}
+.network{position:relative;isolation:isolate;padding-bottom:24px}
+.track0{--ink:#ffbc74;--offset:0px}
+.track1{--ink:#8af87b;--offset:15px}
+.track2{--ink:#69ceff;--offset:30px}
+.key,.period{display:grid;grid-template-columns:58px repeat(var(--columns),minmax(0,1fr));gap:10px}
+.key{padding:10px 0;font-size:14px}
+.key span{color:var(--ink);font-weight:650}
+.key span:before{content:'';display:inline-block;background:var(--ink);width:10px;height:10px;border-radius:100%;margin-right:8px}
+.period{padding:7px 0;border-top:1px solid #ffffff12;scroll-margin-top:160px}
+.period>b{font-size:16px;padding-top:10px;color:#cad3ce}
+.period:target>b{color:var(--accent)}
+.stops{min-width:0}
+.station{position:relative;display:block;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-left:22px;text-decoration:none;overflow-wrap:anywhere;scroll-margin-top:130px}
+.station+.station{margin-top:7px}
+.station i{position:absolute;background:var(--ink);height:10px;width:10px;left:-23px;top:15px;border-radius:100%;box-shadow:0 0 0 3px var(--bg)}
+.station.origin i{outline:2px solid var(--ink);outline-offset:2px}
+.station.alternate i{background:var(--bg);border:2px solid var(--ink);border-radius:2px}
+.station small{color:var(--ink);font-size:12px}
+.station strong{display:block;font-size:15px;line-height:1.28;margin-top:3px}
+.station span,.station em{display:block;font-size:12px;color:#bbc7bf;margin-top:4px}
+.station em{color:#ffcb98}
+.station:hover,.station:target,.station:focus-visible{border-color:var(--ink);background:#213129}
+.network svg{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;z-index:-1}
+.network path{stroke:var(--ink);stroke-width:3;fill:none;opacity:.72}
+.network .dotted{stroke-dasharray:4 6;stroke-width:2}
+@media(max-width:760px){
+ .key{display:flex;flex-wrap:wrap;font-size:12px;gap:6px 12px}
+ .key b,.stops:empty{display:none}
+ .period{grid-template-columns:43px minmax(0,1fr);gap:7px 0}
+ .period>b{font-size:14px}
+ .stops{grid-column:2}
+ .station{margin-left:48px}
+ .station i{left:calc(-49px + var(--offset))}
+ .mapbar nav{gap:10px}
+ .mapbar select{width:100%}
+}
+body:has(.network) .toolbar{position:static}
+.network .key{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}

@@ -1,0 +1,123 @@
+const $ = id => document.getElementById(id);
+const lines = ['Alle Reihen','Godzilla','Mothra','Tōhō','Gamera','MonsterVerse'];
+const films = sortedFilms();
+const params = new URLSearchParams(location.search);
+let selectedPath = paths.some((_,i)=>String(i)===params.get('path')) ? params.get('path') : '';
+const active = new Set((params.get('filters') || '').split(',').filter(Boolean));
+const names = [...new Set(films.flatMap(f => f.cast))].sort((a,b) => a.localeCompare(b,'de'));
+for (const name of names) $('kaiju').add(new Option(name,name));
+for (const line of lines) $('line').add(new Option(line,line));
+$('q').value = params.get('q') || '';
+$('kaiju').value = names.includes(params.get('kaiju')) ? params.get('kaiju') : '';
+let view = ['all','tree'].includes(params.get('view')) ? params.get('view') : 'main';
+$('line').value = view === 'main' ? 'Godzilla' : lines.includes(params.get('line')) ? params.get('line') : lines[0];
+
+function normalize(text) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]/gu,'');
+}
+function matches(f) {
+  if (view==='tree' && selectedPath && String(f.path)!==selectedPath) return false;
+  const {langs,pics} = availability(f);
+  for (const k of active) {
+    if (k === 'play' ? !f.sources.some(s=>!s.external) : k === 'color' ? !pics.has('color') : !langs.has(k)) return false;
+  }
+  if (active.has('play') && ['de','sub','dub'].some(k=>active.has(k) && !f.sources.some(s=>s.lang===k && !s.external))) return false;
+  if ($('line').selectedIndex && f.line !== $('line').value &&
+      !($('line').value === 'MonsterVerse' && paths[f.path]?.[0] === 'MonsterVerse')) return false;
+  if ($('kaiju').value && !f.cast.includes($('kaiju').value)) return false;
+  const text = normalize([f.title,f.title_ja,f.year,f.era,f.line,aliases[f.id],paths[f.path]?.[0],...f.cast].join(' '));
+  return $('q').value.trim().split(/\s+/).every(t => text.includes(normalize(t)));
+}
+function badges(f) {
+  const {langs,pics} = availability(f);
+  const items = [['sub','O-Ton + UT'],['de','DE'],['en','EN'],['dub','DUB'],['ja','JP']];
+  if (!f.sources.length) return '<span class="b pending">O-Ton + UT offen</span>';
+  const labels = items.filter(([key])=>langs.has(key));
+  if (pics.has('color')) labels.push(['color','Colorized']);
+  if (pics.has('bw')) labels.push(['bw','S/W']);
+  if (f.sources.some(s=>s.external)) labels.push(['pending','MKV extern']);
+  return labels.map(([key,label])=>`<span class="b ${key}">${label}</span>`).join('');
+}
+function card(f,p) {
+  const thumb = filmThumb(f);
+  const title = esc(f.title);
+  const preferred = ['sub','de','dub'].find(k => active.has(k));
+  const link = watchLink(f,p) + (preferred ? '&lang='+preferred : '');
+  const meta = [alternatives.has(f.id) ? 'Alternative US-Fassung' : '',paths[f.path]?.[0],f.title_ja].filter(Boolean).join(' · ');
+  return `<li><a class="film" href="${esc(link)}">
+    <div class="yr">${f.year}</div>
+    ${thumb ? `<img class="th" alt="" loading="lazy" src="${esc(thumb)}">` : '<div class="th placeholder">怪獣</div>'}
+    <div><h2>${title}</h2><div class="sub">${esc(meta)}</div>
+    ${`<div class="cast">${esc(f.cast.join(' · '))}</div>`}</div>
+    <div class="badges">${badges(f)}</div></a></li>`;
+}
+function render() {
+  const p = new URLSearchParams({view});
+  if (view==='tree' && selectedPath) p.set('path',selectedPath);
+  if ($('line').selectedIndex) p.set('line',$('line').value);
+  if ($('q').value) p.set('q',$('q').value);
+  if ($('kaiju').value) p.set('kaiju',$('kaiju').value);
+  if (active.size) p.set('filters',[...active].join(','));
+  history.replaceState(null,'','?'+p);
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.view===view));
+  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',active.has(b.dataset.f)));
+  const found = films.filter(matches);
+  $('count').textContent = found.length+' von '+films.length+' Einträgen';
+  $('guide').textContent = view === 'tree'
+    ? 'Von oben nach unten nach Kinostart. Linien verbinden eine Sichtungsfolge. Gestrichelt bedeutet optionaler Hintergrund.'
+    : 'Nach Kinostart · UT = englische Untertitel · DE = deutsche Tonspur · Web = im Browser · MKV = externer Player';
+  let html = '';
+  if (view === 'tree') {
+    html = found.length ? lineMap(found,p) : '';
+  } else {
+    let decade;
+    for (const f of found) {
+      const d = Math.floor(f.year/10)*10;
+      if (d!==decade) html += `<li class="decade">${decade=d}er</li>`;
+      html += card(f,p);
+    }
+    html = '<ol class="list">'+html+'</ol>';
+  }
+  $('results').innerHTML = found.length ? html : '<p class="empty">Kein Treffer. Versuche eine andere Reihe oder setze die Filter zurück.</p>';
+  mountMap();
+}
+function changeLine(step=0) {
+  selectedPath='';
+  const line = $('line');
+  line.selectedIndex = (line.selectedIndex + step + lines.length) % lines.length;
+  if (view !== 'tree') view = line.value === 'Godzilla' ? 'main' : 'all';
+  render();
+}
+$('left').onclick = () => changeLine(-1);
+$('right').onclick = () => changeLine(1);
+$('line').onchange = () => changeLine();
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+  view=b.dataset.view;
+  selectedPath='';
+  $('line').selectedIndex = view==='main' ? 1 : 0;
+  render();
+});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+  const key=b.dataset.f;
+  active.has(key) ? active.delete(key) : active.add(key);
+  render();
+});
+$('q').oninput = $('kaiju').onchange = () => {
+  if (view==='main' && ($('q').value || $('kaiju').value)) {
+    view='all';
+    $('line').selectedIndex=0;
+  }
+  render();
+};
+$('reset').onclick = () => {
+  active.clear();
+  selectedPath='';
+  $('q').value = $('kaiju').value = '';
+  $('line').selectedIndex = view==='main' ? 1 : 0;
+  render();
+};
+render();
+
+if (view==='tree' && location.hash) {
+  requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'}));
+}
