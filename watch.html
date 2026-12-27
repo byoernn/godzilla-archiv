@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anschauen – Godzilla Archiv</title>
+<title>Anschauen – Kaiju Archiv</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦖</text></svg>">
 <link rel="stylesheet" href="style.css">
 <meta name="robots" content="noindex">
@@ -14,6 +14,8 @@
   <h1 class="wtitle" id="title">…</h1>
   <div class="wmeta" id="meta"></div>
 
+  <div class="route" id="route"></div>
+  <div class="kaiju-links" id="cast"></div>
   <div class="controls">
     <div class="ctrl"><label>Bild</label><div class="seg" id="pic"></div></div>
     <div class="ctrl"><label>Sprache</label><div class="seg" id="lang"></div></div>
@@ -38,6 +40,8 @@
 </footer>
 
 <script src="films.js"></script>
+<script src="extra.js"></script>
+<script src="paths.js"></script>
 <script src="common.js"></script>
 <script>
 const params = new URLSearchParams(location.search);
@@ -46,13 +50,24 @@ const idx = Math.max(0, films.findIndex(f => f.id === params.get('film')));
 const film = films[idx];
 let state = { pic: params.get('pic'), lang: params.get('lang'), src: +(params.get('src') || 0), sub: params.get('sub'), embed: false };
 
-document.title = film.title + ' (' + film.year + ') – Godzilla Archiv';
+document.title = film.title + ' (' + film.year + ') – Kaiju Archiv';
 document.getElementById('title').textContent = film.title;
 document.getElementById('meta').textContent = film.year + ' · ' + film.title_ja + ' · ' + film.era;
-const prev = films[idx - 1], next = films[idx + 1];
+document.querySelector('.back').href = 'index.html?' + catalogParams(params);
+document.getElementById('cast').innerHTML = film.cast.map(name =>
+  `<a href="index.html?view=all&amp;kaiju=${encodeURIComponent(name)}">${esc(name)}</a>`).join('');
+const route = routeFor(film);
+const pos = route.findIndex(f => f.id === film.id);
+const [group, guide] = paths[film.path] || [film.line,''];
+document.getElementById('route').innerHTML =
+  `<b>${esc(group)} · ${pos+1} / ${route.length}</b> · ${esc(guide)} <a href="index.html?view=tree#path-${film.path}">Zum Ast</a>`;
+const sequence = params.get('view') === 'tree' || params.get('line') === 'MonsterVerse' ? route :
+  params.get('view') === 'all' && !params.get('line') ? films : films.filter(f => f.line === film.line);
+const at = sequence.findIndex(f => f.id === film.id);
+const prev = sequence[at - 1], next = sequence[at + 1];
 const pEl = document.getElementById('prev'), nEl = document.getElementById('next');
-if (prev) { pEl.href = 'watch.html?film=' + prev.id; pEl.title = prev.title; } else pEl.style.visibility = 'hidden';
-if (next) { nEl.href = 'watch.html?film=' + next.id; nEl.title = next.title; } else nEl.style.visibility = 'hidden';
+if (prev) { pEl.href = watchLink(prev, params); pEl.title = prev.title; } else pEl.style.visibility = 'hidden';
+if (next) { nEl.href = watchLink(next, params); nEl.title = next.title; } else nEl.style.visibility = 'hidden';
 
 const pics = PIC_ORDER.filter(p => film.sources.some(s => s.pic === p));
 const langsAll = LANG_ORDER.filter(l => film.sources.some(s => s.lang === l));
@@ -109,7 +124,11 @@ function render(keepTime) {
   const player = document.getElementById('player');
   const poster = s.thumb ? archiveUrl(s.item, s.thumb) : '';
   const streamUrl = archiveUrl(s.item, s.stream);
-  if (state.embed) {
+  document.getElementById('mode').hidden = !!s.external;
+  if (s.external) {
+    subSel.innerHTML = '<option>Im externen Player wählen</option>';
+    player.innerHTML = `<div class="external"><strong>MKV mit mehreren Spuren</strong><p>${esc(s.note)}. Öffne die Datei in einem Player wie VLC und wähle dort die Spuren. Die Webfassung enthält diese Auswahl nicht.</p><a class="btn primary" href="${esc(streamUrl)}">MKV öffnen · ${fmtSize(s.size)}</a></div>`;
+  } else if (state.embed) {
     player.innerHTML = `<iframe src="${embedUrl(s.item, s.file)}" allow="fullscreen; autoplay" allowfullscreen title="archive.org-Player"></iframe>`;
   } else {
     const t = keepTime ? (player.querySelector('video') || {}).currentTime || 0 : 0;
@@ -160,10 +179,16 @@ function applySubs() {
 }
 function updateUrl() {
   const p = new URLSearchParams({ film: film.id, pic: state.pic, lang: state.lang });
+  for (const [k,v] of catalogParams(params)) p.set(k,v);
+  if (state.sub) p.set('sub',state.sub);
   if (state.src) p.set('src', state.src);
   history.replaceState(null, '', '?' + p.toString());
 }
-render();
+if (film.sources.length) render();
+else {
+  for (const el of document.querySelectorAll('.controls,#mode,#open,#dl')) el.hidden = true;
+  document.getElementById('player').innerHTML = '<div class="external"><strong>Original mit Untertiteln noch offen</strong><p>Auf archive.org ist bisher keine passende Fassung bestätigt. Der Film bleibt zur Orientierung im Archiv.</p></div>';
+}
 </script>
 </body>
 </html>
