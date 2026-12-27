@@ -53,15 +53,17 @@ let state = { pic: params.get('pic'), lang: params.get('lang'), src: +(params.ge
 document.title = film.title + ' (' + film.year + ') – Kaiju Archiv';
 document.getElementById('title').textContent = film.title;
 document.getElementById('meta').textContent = film.year + ' · ' + film.title_ja + ' · ' + film.era;
-document.querySelector('.back').href = 'index.html?' + catalogParams(params);
+document.querySelector('.back').href = 'index.html?' + catalogParams(params) +
+  (params.get('view')==='tree' ? '#stop-'+film.id : '');
 document.getElementById('cast').innerHTML = film.cast.map(name =>
   `<a href="index.html?view=all&amp;kaiju=${encodeURIComponent(name)}">${esc(name)}</a>`).join('');
 const route = routeFor(film);
-const pos = route.findIndex(f => f.id === film.id);
-const [group, guide] = paths[film.path] || [film.line,''];
+const ordered = route.filter(f => !alternatives.has(f.id));
+const pos = ordered.findIndex(f => f.id === film.id);
+const [group, guide,, independent] = paths[film.path] || [film.line,''];
 document.getElementById('route').innerHTML =
-  `<b>${esc(group)} · ${pos+1} / ${route.length}</b> · ${esc(guide)} <a href="index.html?view=tree#path-${film.path}">Zum Ast</a>`;
-const sequence = params.get('view') === 'tree' || params.get('line') === 'MonsterVerse' ? route :
+  `<b>${esc(group)} · ${pos<0?'US-Umschnitt':independent?'Einzeln':(pos+1)+' / '+ordered.length}</b> · ${esc(guide)} <a href="index.html?view=tree#stop-${film.id}">Im Linienplan</a>`;
+const sequence = params.get('view') === 'tree' || params.get('line') === 'MonsterVerse' ? (independent ? [film] : pos<0 ? route : ordered) :
   params.get('view') === 'all' && !params.get('line') ? films : films.filter(f => f.line === film.line);
 const at = sequence.findIndex(f => f.id === film.id);
 const prev = sequence[at - 1], next = sequence[at + 1];
@@ -187,7 +189,7 @@ function updateUrl() {
 if (film.sources.length) render();
 else {
   for (const el of document.querySelectorAll('.controls,#mode,#open,#dl')) el.hidden = true;
-  document.getElementById('player').innerHTML = '<div class="external"><strong>Original mit Untertiteln noch offen</strong><p>Auf archive.org ist bisher keine passende Fassung bestätigt. Der Film bleibt zur Orientierung im Archiv.</p></div>';
+  document.getElementById('player').innerHTML = '<div class="external"><strong>Original mit Untertiteln noch offen</strong><p>Eine direkt abspielbare Fassung mit Originalton und Untertiteln ist bisher nicht bestätigt. Der Film bleibt zur Orientierung im Archiv.</p></div>';
 }
 </script>
 </body>

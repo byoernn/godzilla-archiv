@@ -1,9 +1,9 @@
 # Kaiju Archiv
 
-Statische Website mit Godzilla als Startansicht. Die Chronik sortiert alle Einträge nach Kinostart, der Filmbaum zeigt empfohlene Sichtungsfolgen. Die Äste sind keine Behauptung über einen gemeinsamen Kanon. Die beiden amerikanischen Umschnitte bleiben separat erreichbar.
+Statische Website mit Godzilla als Startansicht. Die Chronik sortiert alle Einträge nach Kinostart, der Linienplan zeigt empfohlene Sichtungsfolgen. Durchgezogene Linien stehen für eine Sichtungsfolge. Der gestrichelte Übergang von Mothra (1961) zu Mothra vs. Godzilla (1964) ist optional. Die beiden amerikanischen Umschnitte bleiben separat erreichbar.
 
 - Die Freitextsuche und die Kaiju-Auswahl öffnen von der Startansicht aus das gesamte Archiv. Danach lässt sich die Reihe einschränken.
-- Im Baum blättert der Player innerhalb eines Astes. In der Gesamtchronik folgt er den Erscheinungsjahren. Über den Rücklink bleiben Filter und Suche erhalten.
+- Im Linienplan blättert der Player innerhalb einer Folge und überspringt alternative US-Fassungen. Die Einzelgeschichten haben keinen automatischen Nachfolger. In der Gesamtchronik folgt er den Erscheinungsjahren. Über den Rücklink bleiben Filter und Suche erhalten.
 - Der Kaiju-Index enthält die wesentlichen Auftritte, keine vollständige Liste aller Archivbilder oder Cameos. Im Auswahlfeld zählt der genaue Name, im Suchfeld auch ein Teil des Namens.
 - O-Ton + UT steht für Japanisch mit englischen Untertiteln. DE bezeichnet deutschen Ton. Web schränkt auf Browserquellen ein. Bei externen MKVs muss die Spur im eigenen Player gewählt werden.
 
@@ -21,6 +21,7 @@ Lokal mit `python -m http.server` starten. `node check-catalog.cjs` prüft Zuord
 
 - `extra.js` enthält die Ergänzungen mit Archive.org-Kennung und Dateinamen.
 - `paths.js` enthält Sichtungsfolgen, Suchnamen und Kaiju.
+- `map.js` zeichnet den responsiven Linienplan. `?view=tree` bleibt für ältere Links gültig.
 - `catalog.js` steuert Ansichten, Suche und Filter.
 - `index.html`: Filmliste mit Suche und Filtern
 - `watch.html?film=<id>`: Anschauen-Seite

@@ -89,7 +89,7 @@ function routeFor(f) {
 }
 function catalogParams(p) {
   const result = new URLSearchParams();
-  for (const k of ['view','line','q','kaiju','filters']) if (p.get(k)) result.set(k,p.get(k));
+  for (const k of ['view','line','q','kaiju','filters','path']) if (p.get(k)) result.set(k,p.get(k));
   return result;
 }
 function watchLink(f, p) {
