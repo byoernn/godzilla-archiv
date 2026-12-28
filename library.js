@@ -54,9 +54,11 @@ const subtitleFiles = {SPACEAMOEBAJapEngSub:'amoeba', gfest5:'fest5', 'gappa-the
   'fest-godzilla-5-all-monsters-showdown-2024|Fest Godzilla 3 - Gigan Attacks (2022).ia.mp4':'fest3',
   'fest-godzilla-5-all-monsters-showdown-2024|Fest Godzilla 4 - Operation Jet Jaguar (2023).ia.mp4':'fest4',
   'fest-godzillaii-tokyo-vanishing-full':'tokyo26',
-  'the.-host.-2006.-korean.-1080p.-blu-ray.x-265-vxt':'host'};
+  'the.-host.-2006.-korean.-1080p.-blu-ray.x-265-vxt':'host',
+  'daimajin-gyakushu-ldrip-ps-h-264-pcm':'wrath',
+  'gamera-the-giant-monster_202411|Gamera.Super.Monster.1980.1080p.BluRay.x264.AAC-WORLD.mp4':'super'};
 // Untertitel, die es zusätzlich auf Deutsch gibt (subs/NAME.deu.vtt).
-const germanSubtitles = new Set(['orochi','fest1','fest3','fest4','tokyo26','host']);
+const germanSubtitles = new Set(['orochi','fest1','fest3','fest4','tokyo26','host','wrath','super']);
 // Filme ohne gesprochenen Text brauchen keine Untertitel.
 const noDialogue = new Set(['fest2']);
 const defaultNotes = {sub:'Originalton · englische UT', dub:'Englische Synchronfassung', en:'Englisches Original',

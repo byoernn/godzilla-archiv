@@ -33,6 +33,14 @@ Für die Ergänzungen wurden 129 MP4-Quellen auf archive.org und fünf Bilibili-
 
 Diese Regel gilt seit dem Abschnitt „Fassungen und neue Titel“ nicht mehr. Die neue Regel steht dort.
 
+## Japanische Fassungen für Daimajin und Super Monster am 28.12.2026
+
+- Wrath of Daimajin: japanische LaserDisc-Fassung mit eigenen englischen und deutschen Untertiteln (169 Einträge).
+- Gamera: Super Monster: japanische Blu-ray-Fassung mit eigenen englischen und deutschen Untertiteln (238 Einträge).
+- Beide Untertitel beruhen auf einer Whisper-Mitschrift, übersetzt von Claude (KI). Die Übersetzungen stehen in `tools/untertitel/wrath_text.py` und `super_text.py`.
+- Geprüft und verworfen: die MKV-Dateien der Daimajin-Trilogie (nur englischer Ton), eine 90-Minuten-Fassung von Viras und die Jiger-Datei der Gamera-Sammlung (beide englisch synchronisiert).
+- Weiter ohne japanische Datei: Gamera vs. Viras, Return of Daimajin. Gamera vs. Jiger gibt es japanisch nur auf Dailymotion, dort lässt sich die Datei nicht für eigene Untertitel laden.
+
 ## Eigene Untertitel für The Host am 28.12.2026
 
 - The Host (2006) hat jetzt eigene englische und deutsche Untertitel (451 Einträge). Grundlage ist eine Whisper-Mitschrift des koreanischen Tons, übersetzt von Claude (KI).
