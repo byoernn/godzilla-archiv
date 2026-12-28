@@ -48,16 +48,22 @@ function bestQuality(f) {
 // Untertiteldateien liegen im Ordner subs, weil archive.org .srt ohne CORS ausliefert.
 const subtitleFiles = {SPACEAMOEBAJapEngSub:'amoeba', gfest5:'fest5', 'gappa-the-triphibian-monsters-1967':'gappa',
   'battle-in-outer-space-original-japanese-cut':'bios-dvd', 'battle.-in.-outer.-space.-1959.4-k.-upgrayedd':'bios-4k', 'godzilla-vs.-megalon_202311':'mega23',
-  orochi_202209:'orochi'};
+  orochi_202209:'orochi',
+  // Sammlungen mit mehreren Filmen: Schlüssel ist Item|Datei.
+  'fest-godzilla-5-all-monsters-showdown-2024|Fest Godzilla - Godzilla Appears at Godzilla Fest (2020).ia.mp4':'fest1',
+  'fest-godzilla-5-all-monsters-showdown-2024|Fest Godzilla 3 - Gigan Attacks (2022).ia.mp4':'fest3',
+  'fest-godzilla-5-all-monsters-showdown-2024|Fest Godzilla 4 - Operation Jet Jaguar (2023).ia.mp4':'fest4'};
 // Untertitel, die es zusätzlich auf Deutsch gibt (subs/NAME.deu.vtt).
-const germanSubtitles = new Set(['orochi']);
+const germanSubtitles = new Set(['orochi','fest1','fest3','fest4']);
+// Filme ohne gesprochenen Text brauchen keine Untertitel.
+const noDialogue = new Set(['fest2']);
 const defaultNotes = {sub:'Originalton · englische UT', dub:'Englische Synchronfassung', en:'Englisches Original',
   de:'Deutsche Synchronfassung', ja:'Japanisch ohne Untertitel'};
 function sourcesFor(key) {
   if (bili[key]) return [{platform:'Bilibili',videoId:bili[key],external:true,
     lang:'sub',pic:'orig',tracks:[],note:'Japanisch · englische UT im Bild'}];
   return (archiveStreams[key] || []).map(([item,file,min,size,lang,pic,note,extra])=>{
-    const sub = subtitleFiles[item];
+    const sub = subtitleFiles[item+'|'+file] || subtitleFiles[item];
     const tracks = sub ? [{lang:'eng',src:'subs/'+sub+'.eng.vtt'}] : [];
     if (germanSubtitles.has(sub)) tracks.push({lang:'deu',src:'subs/'+sub+'.deu.vtt'});
     return {item,file,min,size,lang,pic,tracks,stream:file,...extra,
@@ -145,7 +151,7 @@ function choiceFor(f,filters) {
 }
 // Mindestanforderung: Originalton mit Untertiteln. Englische Originale und Stummfilme erfüllen sie ohne UT.
 function needsSubtitles(f) {
-  if (alternatives.has(f.id)) return false;
+  if (alternatives.has(f.id) || noDialogue.has(f.id)) return false;
   return !f.sources.some(s=>['sub','en','silent'].includes(s.lang));
 }
 // Kurze Tags: Originalton, Untertitel, Synchronfassung, zum Beispiel JP · EN-SUB · DE-DUB.

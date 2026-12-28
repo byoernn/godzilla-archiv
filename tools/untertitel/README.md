@@ -12,10 +12,12 @@ Mit diesen Werkzeugen entstehen Untertitel für Filme, die es nur mit japanische
 4. Die Datei `film.ja.txt` lesen und eine Übersetzungstabelle wie `orochi_text.py` schreiben. Jede Zeile nennt die Nummern der japanischen Zeilen, den englischen und den deutschen Text. Fehlerkennungen, zum Beispiel Liedtexte im Abspann oder erfundene Sätze wie „Danke fürs Zuschauen“, kommen nicht in die Tabelle.
 5. VTT-Dateien bauen:
    `python3 vtt.py . film.ja.json ../../subs/NAME.eng.vtt ../../subs/NAME.deu.vtt NAME_text`
-6. In `library.js` das archive.org-Item in `subtitleFiles` eintragen und den Namen in `germanSubtitles` aufnehmen. In `quellen.js` die Sprache auf `sub` setzen.
+6. In `library.js` das archive.org-Item in `subtitleFiles` eintragen (bei Sammlungen mit mehreren Filmen als `Item|Datei`) und den Namen in `germanSubtitles` aufnehmen. In `quellen.js` die Sprache auf `sub` setzen.
 7. Stichprobe: Mit `ffmpeg -ss SEKUNDE -i film.mp4 -vf subtitles=NAME.eng.vtt -frames:v 1 bild.jpg` Standbilder erzeugen und prüfen, ob Text und Szene passen.
 
 ## Hinweise
+- Prüfe vorher mit Standbildern, ob schon Untertitel eingebrannt sind. Dann reicht es, die Quelle auf `sub` mit dem Hinweis „englische UT im Bild“ zu setzen.
+- Für Kurzfilme mit Sprechertexten wie bei Fest Godzilla siehe `fest_text.py`.
 - Die Untertitel sind eine Maschinen-Mitschrift mit KI-Übersetzung. Die VTT-Dateien sagen das in einer NOTE-Zeile.
 - Prüfe vorher mit einer Hörprobe, ob die Datei wirklich japanischen Ton hat. Die archive.org-Datei von Gamera vs. Jiger hatte trotz Titel den englischen Ton.
 - Rechenzeit ohne Grafikkarte: etwa 12 Minuten für 110 Minuten Film.

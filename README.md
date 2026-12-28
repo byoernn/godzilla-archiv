@@ -33,6 +33,15 @@ Für die Ergänzungen wurden 129 MP4-Quellen auf archive.org und fünf Bilibili-
 
 Diese Regel gilt seit dem Abschnitt „Fassungen und neue Titel“ nicht mehr. Die neue Regel steht dort.
 
+## Anime-Trilogie und Fest-Kurzfilme am 28.12.2026
+
+- Korrigiert: Die 1080p-Fassungen der Anime-Trilogie (Planet of the Monsters, City on the Edge of Battle, The Planet Eater) haben eingebrannte englische Untertitel. Sie stehen jetzt als JP · EN-SUB an erster Stelle.
+- Korrigiert: Fest Godzilla II: Shinjuku Burning hat ebenfalls eingebrannte englische Untertitel.
+- Neu: Eigene englische und deutsche Untertitel (KI-Übersetzung) für Fest Godzilla 1, 3 und 4.
+- Fest Godzilla 2 (Hedorah) hat keinen Dialog. Der Eintrag gilt nicht mehr als „UT offen“.
+- `subtitleFiles` in `library.js` kennt jetzt auch Schlüssel der Form `Item|Datei`, für Sammlungen mit mehreren Filmen.
+- Weiter ohne Untertitel: Gamera vs. Jiger (japanisch nur auf Dailymotion, nicht herunterladbar) und Godzilla Minus Zero (aktueller Kinofilm, nur Kinomitschnitte, bewusst ausgelassen).
+
 ## Eigene Untertitel für Orochi am 28.12.2026
 
 - Orochi, the Eight-Headed Dragon (Yamato Takeru, 1994) hat jetzt englische und deutsche Untertitel zum japanischen Ton. Tags: JP · EN-SUB · DE-SUB.
