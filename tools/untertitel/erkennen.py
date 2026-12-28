@@ -1,4 +1,4 @@
-# Japanische Mitschrift mit Whisper large-v3. Aufruf: python3 erkennen.py TON.wav ROH.json
+# Mitschrift mit Whisper large-v3. Aufruf: python3 erkennen.py TON.wav ROH.json [Sprache, Standard ja]
 import sys, json, time, wave
 import numpy as np
 from huggingface_hub import snapshot_download
@@ -7,7 +7,7 @@ path = snapshot_download('Systran/faster-whisper-large-v3')
 m = WhisperModel(path, device='cpu', compute_type='int8', cpu_threads=4)
 w = wave.open(sys.argv[1]); audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 t = time.time(); res = []
-segs, info = m.transcribe(audio, language='ja', beam_size=5, vad_filter=True,
+segs, info = m.transcribe(audio, language=(sys.argv[3] if len(sys.argv) > 3 else 'ja'), beam_size=5, vad_filter=True,
     vad_parameters={'threshold': 0.3, 'min_silence_duration_ms': 700, 'speech_pad_ms': 300},
     condition_on_previous_text=False, no_repeat_ngram_size=4, compression_ratio_threshold=2.2,
     word_timestamps=True)
