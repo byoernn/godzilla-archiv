@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const lines = ['Alle Reihen','Godzilla','Mothra','Tōhō','Gamera','King Kong','MonsterVerse','Ultra','Daimajin','Pacific Rim','Historisch','International'];
+const lines = ['Alle Reihen','Godzilla','Mothra','Tōhō','Gamera','King Kong','MonsterVerse','Ultra','Daimajin','Pacific Rim','Vorläufer','Japan','International'];
 const films = sortedFilms();
 const params = new URLSearchParams(location.search);
 let selectedPath = paths.some((_,i)=>String(i)===params.get('path')) ? params.get('path') : '';
@@ -77,7 +77,7 @@ function render() {
   const seenTotal = films.filter(f=>!f.episodes && isSeen(f)).length;
   $('count').textContent = found.length+' von '+films.length+' Einträgen'+(seenTotal ? ' · '+seenTotal+(seenTotal===1?' Film':' Filme')+' gesehen' : '');
   $('guide').textContent = view === 'tree'
-    ? 'Serien aufklappen, um Folgen zu wählen. Linien zeigen die Reihenfolge, gestrichelte Verbindungen sind optional.'
+    ? 'Serien aufklappen, um Folgen zu wählen. Linien zeigen die Reihenfolge, gestrichelte Verbindungen sind optional. Warum welche Filme zusammengehören, steht unter „Kategorien erklärt“.'
     : 'Nach Ersterscheinung · JP, EN … = Originalton · EN-SUB = englische Untertitel · EN-DUB, DE-DUB = Synchronfassung · UT offen = Originalton mit Untertiteln fehlt · 720p = beste Bildqualität · ↗ = externer Webplayer · MKV = externer Player';
   let html = '';
   if (view === 'tree') {

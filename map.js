@@ -3,7 +3,7 @@ const lanes = ['Tōhō · Mothra · Ultra','Godzilla','Gamera · MonsterVerse','
 function lane(f) {
   if (paths[f.path][0]==='MonsterVerse' || ['Gamera','MonsterVerse'].includes(f.line)) return 2;
   if (f.line==='Godzilla') return 1;
-  return ['Mothra','Tōhō','Ultra','Daimajin'].includes(f.line)?0:3;
+  return ['Mothra','Tōhō','Ultra','Daimajin','Japan'].includes(f.line)?0:3;
 }
 function station(f,p) {
   if(f.episodes) return seriesCard(f,p,true);
@@ -44,8 +44,9 @@ function lineMap(found,p) {
   return `<div class="mapbar">
     <select id="focusPath" aria-label="Handlungsstrang auswählen"><option value="">Alle Handlungsstränge</option>
     ${paths.map(([name],i)=>`<option value="${i}" ${p.get('path')===String(i)?'selected':''}>${esc(name)}</option>`).join('')}</select>
+    <a class="infolink" href="info.html">Kategorien erklärt</a>
     <nav aria-label="Zum Jahrzehnt">${jumps.map(y=>`<a href="#year-${y}">${Math.floor(y/10)*10}er</a>`).join('')}</nav></div>
-    ${p.has('path') ? '<p class="route">'+esc(paths[p.get('path')][1])+'</p>':''}
+    ${p.has('path') ? '<p class="route">'+esc(paths[p.get('path')][1])+' <a href="'+esc(pathAnchor(paths[p.get('path')][0]))+'">Mehr dazu</a></p>':''}
     <div class="network" style="--columns:${used.length}">
     <div class="key"><b>Jahr</b>${used.map(l=>`<span class="track${l}">${lanes[l]}</span>`).join('')}</div>
     <svg aria-hidden="true"></svg>${byYear}</div>`;

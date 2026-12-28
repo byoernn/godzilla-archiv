@@ -84,7 +84,7 @@ const ordered = route.filter(f => !alternatives.has(f.id));
 const pos = selected ? selected.ep-1 : ordered.findIndex(f => f.id === film.id);
 const [group, guide,, independent] = paths[entry.path] || [entry.line,''];
 document.getElementById('route').innerHTML =
-  `<b>${esc(group)} · ${pos<0?'US-Umschnitt':!selected && independent?'Einzeln':(pos+1)+' / '+ordered.length}</b> · ${esc(guide)} <a href="index.html?view=tree#${selected?'episode-'+entry.id+'-'+selected.ep:'stop-'+film.id}">Auf der Kaiju-Karte</a>`;
+  `<b>${esc(group)} · ${pos<0?'US-Umschnitt':!selected && independent?'Einzeln':(pos+1)+' / '+ordered.length}</b> · ${esc(guide)} ${entry.path >= 0 ? `<a href="${esc(pathAnchor(paths[entry.path][0]))}">Mehr dazu</a> · ` : ''}<a href="index.html?view=tree#${selected?'episode-'+entry.id+'-'+selected.ep:'stop-'+film.id}">Auf der Kaiju-Karte</a>`;
 const sequence = selected ? route : params.get('view') === 'tree' || params.get('line') === 'MonsterVerse' ? (independent ? [film] : pos<0 ? route : ordered) :
   params.get('view') === 'all' && !params.get('line') ? films : films.filter(f => f.line === film.line);
 const navigation = !selected && (!params.get('view') || params.get('view')==='main') && !params.get('kind')

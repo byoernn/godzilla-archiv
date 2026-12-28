@@ -9,7 +9,7 @@ const paths = [
   ['Heisei', 'Nach Godzilla (1954) direkt mit The Return of Godzilla fortfahren.', [
     'return-of-godzilla-1984','godzilla-1985','godzilla-vs-biollante-1989','godzilla-vs-king-ghidorah-1991',
     'godzilla-vs-mothra-1992','godzilla-vs-mechagodzilla-ii-1993','godzilla-vs-spacegodzilla-1994','godzilla-vs-destoroyah-1995']],
-  ['USA 1998','Eigenständiger Neustart.',['godzilla-1998']],
+  ['USA 1998','Eigenständiger Neustart. Die Zeichentrickserie Godzilla: The Series setzt ihn fort.',['godzilla-1998']],
   ['Millennium · Einzelgeschichten','Drei separate Einstiege. Megaguirus und GMK greifen 1954 auf.',[
     'godzilla-2000-1999','godzilla-x-megaguirus-2000','gmk-2001'],true],
   ['Kiryu','Nach Godzilla (1954). Mothra (1961) liefert Hintergrund für Tokyo S.O.S.',[
@@ -20,7 +20,7 @@ const paths = [
   ['Shin','Eigenständiger Neustart.',['shin-godzilla-2016']],
   ['Anime-Trilogie','Eigene Zukunftsgeschichte in drei Teilen.',[
     'planet-of-the-monsters-2017','city-on-the-edge-2018','planet-eater-2018']],
-  ['Minus One','Eigene Zeitlinie im Japan der Nachkriegszeit.',['minus-one-2023','minus-zero-2026']],
+  ['Minus One','Eigene Zeitlinie im Japan der Nachkriegszeit. Minus Zero setzt Minus One fort.',['minus-one-2023','minus-zero-2026']],
   ['Mothra · Original','Einzeln oder als Vorgeschichte zu Mothra vs. Godzilla (1964).',['mothra']],
   ['Rebirth of Mothra','Neue Trilogie ohne Vorwissen.',['rebirth','rebirth-2','rebirth-3']],
   ['Tōhō · Einzelgeschichten','Unabhängig wählbar. Einige Monster tauchen später bei Godzilla auf.',[
@@ -41,11 +41,12 @@ paths.push(
   ['Kong · 2005','Eigenständige Neuverfilmung.',['kong05']],
   ['Kong · Zeichentrick','Die Serie von 2000 und ihre zwei Filme. The Mighty Kong ist ein eigenes Musical.',['mighty-kong','kong-tas','kong-atlantis','kong-jungle']],
   ['Daimajin','Drei unabhängige Geschichten von 1966.',['daimajin','return-majin','wrath-majin'],true],
-  ['International','Unabhängige Filme aus verschiedenen Ländern.',features.filter(x=>x[3]==='International').map(x=>x[0]),true],
-  ['Ultra','Ultra Q und Ultraman sind die Anfänge. Beide neueren Filme sind eigene Einstiege.',['ultra-q','ultraman','ultraseven','shin-ultra','rising'],true],
-  ['Pacific Rim','Die Serie erzählt eine eigene Geschichte nach den Filmen.',['rim','uprising','black']],
+  ['Japan · andere Studios','Japanische Monsterfilme von Nikkatsu, Shochiku und Yoshimoto. Einzeln wählbar.',features.filter(x=>x[3]==='Japan').map(x=>x[0]),true],
+  ['International','Unabhängige Filme außerhalb Japans.',features.filter(x=>x[3]==='International').map(x=>x[0]),true],
+  ['Ultra','Ultra Q, Ultraman und Ultraseven sind die lose verbundenen Anfänge. Shin Ultraman und Ultraman: Rising sind eigene Einstiege.',['ultra-q','ultraman','ultraseven','shin-ultra','rising'],true],
+  ['Pacific Rim','Uprising spielt zehn Jahre nach dem ersten Film. Die Anime-Serie erzählt in derselben Welt eine eigene Geschichte.',['rim','uprising','black']],
   ['Fest Godzilla','Kurzfilme der ersten Festivalreihe.',['fest1','fest2','fest3','fest4','fest5']],
-  ['Gigan Rex','Zwei CGI-Kurzfilme.',['rex','mega23']],
+  ['Gigan Rex','Zwei CGI-Kurzfilme von Takuya Uenishi. Megalon setzt Gigan Rex fort.',['rex','mega23']],
   ['Fest Godzilla II','Tokyo Vanishing folgt direkt auf Shinjuku Burning.',['shinjuku','tokyo26']],
   ['Zone Fighter','Optionaler TV-Abzweig nach Megalon. Godzilla tritt in fünf Episoden auf.',['zone']],
   ['Godzilla im Fernsehen','Separate Serien. The Series setzt den US-Film von 1998 fort.',['hanna','gts','singular','chibi'],true],

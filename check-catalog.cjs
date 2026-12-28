@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const context=vm.createContext({window:{},URLSearchParams});
-for(const file of ['films.js','extra.js','program.js','streams.js','quellen.js','library.js','plattformen.js','paths.js','common.js']){
+for(const file of ['films.js','extra.js','program.js','streams.js','quellen.js','library.js','plattformen.js','paths.js','common.js','karte-info.js']){
   vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file});
 }
 const films=context.window.FILMS;
@@ -60,3 +60,7 @@ assert(!context.formatMatches(shin,new Set(['play'])));
 const original=films.find(f=>f.id==='godzilla-1954');
 assert(original.sources.some(s=>s.platform==='BitChute' && s.pic==='color' && s.lang==='sub'));
 assert(!context.choiceFor(original,new Set(['color','play'])).external);
+// Jede Kategorie der Kaiju-Karte hat eine Erklärung auf der Info-Seite.
+const info=vm.runInContext('pathInfo',context);
+for(const [name] of routes) assert(info[name]?.[0] && info[name]?.[1],'Erklärung fehlt: '+name);
+assert.equal(Object.keys(info).length,routes.length);
