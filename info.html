@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaiju-Karte erklärt – Kaiju Archiv</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦖</text></svg>">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<main class="wrap info">
+  <a class="back" href="index.html?view=tree">← Zur Kaiju-Karte</a>
+  <h1 class="wtitle">Kaiju-Karte erklärt</h1>
+  <section class="info-intro">
+    <p>Die Kaiju-Karte ordnet jeden Film und jede Serie genau einer <b>Kategorie</b> zu. Eine Kategorie ist ein Handlungsstrang: Filme, die aufeinander aufbauen oder dieselbe Welt teilen. Getrennt wird, wenn ein Film neu anfängt und frühere Teile nicht voraussetzt. Dann musst du für ihn nichts anderes gesehen haben.</p>
+    <p>Die <b>Reihe</b> im Filter der Liste fasst Kategorien grob nach Monster oder Studio zusammen, zum Beispiel „Godzilla“ oder „Gamera“. Eine Reihe kann also mehrere getrennte Handlungsstränge enthalten.</p>
+    <ul class="legend">
+      <li><b>Einstieg</b>: Hier beginnt der Strang. Die folgenden Nummern sind die empfohlene Reihenfolge.</li>
+      <li><b>Einzeln</b>: Die Filme der Kategorie hängen nicht zusammen. Jeder lässt sich für sich ansehen.</li>
+      <li><b>US-Umschnitt</b>: Eine amerikanische Fassung eines Films. Sie lässt sich überspringen.</li>
+      <li><span class="dot track1"></span> Godzilla · <span class="dot track2"></span> Gamera und MonsterVerse · <span class="dot track0"></span> Tōhō, Mothra, Ultra, Daimajin und andere japanische Studios · <span class="dot track3"></span> Kong, Vorläufer, International und Pacific Rim</li>
+    </ul>
+    <nav class="info-toc" id="toc" aria-label="Kategorien"></nav>
+  </section>
+  <div id="cats"></div>
+</main>
+<footer class="wrap">Die Beschreibungen sind kurze Zusammenfassungen ohne Spoiler über die Grundidee hinaus.</footer>
+<script src="films.js"></script>
+<script src="extra.js"></script>
+<script src="program.js"></script>
+<script src="streams.js"></script>
+<script src="quellen.js"></script>
+<script src="library.js"></script>
+<script src="plattformen.js"></script>
+<script src="paths.js"></script>
+<script src="common.js"></script>
+<script src="karte-info.js"></script>
+<script>
+const slug = name => 'kat-' + name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const byId = id => window.FILMS.find(f => f.id === id);
+document.getElementById('toc').innerHTML = paths.map(p => `<a href="#${slug(p[0])}">${esc(p[0])}</a>`).join('');
+document.getElementById('cats').innerHTML = paths.map(([name, guide, ids, independent]) => {
+  const films = ids.map(byId).filter(Boolean);
+  const [why, story] = pathInfo[name] || [guide, ''];
+  const lines = [...new Set(films.map(f => f.line))].join(', ');
+  const items = films.map((f, i) => {
+    const label = alternatives.has(f.id) ? 'US-Umschnitt' : independent || films.length === 1 ? 'Einzeln' : i === 0 ? 'Einstieg' : (i + 1) + '.';
+    return `<li><a href="${esc(watchLink(f, new URLSearchParams({view: 'tree'})))}"><small>${label}</small> ${esc(f.title)} <span>${f.year}${f.kind !== 'Film' ? ' · ' + f.kind : ''}</span></a></li>`;
+  }).join('');
+  return `<section class="cat" id="${slug(name)}">
+    <h2>${esc(name)}</h2>
+    <div class="cat-meta">Reihe: ${esc(lines)} · ${films.length} ${films.length === 1 ? 'Eintrag' : 'Einträge'} · ${independent ? 'einzeln wählbar' : 'in Reihenfolge'}</div>
+    <p><b>Warum eigene Kategorie:</b> ${esc(why)}</p>
+    ${story ? `<p><b>Handlung:</b> ${esc(story)}</p>` : ''}
+    <ol class="cat-films">${items}</ol>
+    <a class="maplink" href="index.html?view=tree#stop-${esc(films[0].id)}">Auf der Karte zeigen →</a>
+  </section>`;
+}).join('');
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+</script>
+</body>
+</html>

@@ -33,6 +33,15 @@ Für die Ergänzungen wurden 129 MP4-Quellen auf archive.org und fünf Bilibili-
 
 Diese Regel gilt seit dem Abschnitt „Fassungen und neue Titel“ nicht mehr. Die neue Regel steht dort.
 
+## Prüfung der Kategorien und Info-Seite am 28.12.2026
+
+- Alle 131 Einträge gehören genau einer Kategorie der Kaiju-Karte an, keiner fehlt, keiner ist doppelt.
+- Korrigiert: Gappa (Nikkatsu), The X from Outer Space (Shochiku) und Big Man Japan stehen jetzt in der neuen Kategorie und Reihe „Japan · andere Studios“. Vorher standen sie unter „International“. „International“ enthält nur noch Filme außerhalb Japans.
+- Die Reihe „Historisch“ heißt jetzt wie die Kategorie „Vorläufer“. Alte Links mit `line=Historisch` zeigen alle Reihen.
+- Genauere Texte für USA 1998 (Fortsetzung als Zeichentrickserie), Minus One (Minus Zero setzt fort), Ultra (Ultraseven gehört zu den Anfängen), Pacific Rim und Gigan Rex (Megalon setzt Gigan Rex fort).
+- Neue Seite `info.html` „Kaiju-Karte erklärt“. Sie erklärt Kategorie, Reihe und die Markierungen der Karte. Für jede der 34 Kategorien steht dort, warum sie getrennt ist, welche Handlung sie erzählt und welche Filme dazugehören. Die Texte stehen in `karte-info.js`. Links führen von der Karte („Kategorien erklärt“, „Mehr dazu“) und von der Anschauen-Seite dorthin. `check-catalog.cjs` prüft, dass jede Kategorie eine Erklärung hat.
+- Bewusst so gelassen: Die Reihe „King Kong“ enthält nur die Kong-eigenen Filme. King Kong vs. Godzilla, King Kong Escapes und die MonsterVerse-Filme findest du über den Kaiju-Filter „King Kong“. Die Zusammenhänge der Fest-Kurzfilme von 2020 bis 2024 sind nicht im Einzelnen belegt. Sie bleiben eine gemeinsame Kategorie.
+
 ## Pluto TV, Niconico, Rumble und YouTube am 28.12.2026
 
 - Pluto TV ist als Link eingebunden („Bei Pluto TV ↗“ in Liste und Anschauen-Seite) für 18 Filme und 3 Serien. Dazu gehören die ganze Gamera-Reihe, Invasion of Astro-Monster, Ebirah, All Monsters Attack, Gorgo (4K), King Kong (1976), King Kong Lives, die Kong-Zeichentrickfilme, Cloverfield, Shin Ultraman, Ultraman, Ultra Q und Kong: The Animated Series. Pluto TV ist kostenlos mit Werbung. Es lässt sich nicht einbetten und nennt keine Sprache und keine Untertitel. Deshalb ist es keine Quelle mit Tags. Das Angebot hängt vom Land ab. Die Suche lief im US-Katalog, in Deutschland kann ein Titel fehlen.
@@ -95,6 +104,7 @@ Lokal mit `python -m http.server` starten. `node check-catalog.cjs` prüft Zuord
 
 - `extra.js` enthält die Ergänzungen mit Archive.org-Kennung und Dateinamen.
 - `paths.js` enthält Sichtungsfolgen, Suchnamen und Kaiju.
+- `info.html` und `karte-info.js`: Erklärungen zu den Kategorien der Kaiju-Karte.
 - `map.js` zeichnet die responsive Kaiju-Karte (früher „Linienplan“). `?view=tree` bleibt für ältere Links gültig.
 - `catalog.js` steuert Ansichten, Suche und Filter.
 - `index.html`: Filmliste mit Suche und Filtern

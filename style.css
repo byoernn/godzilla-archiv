@@ -221,3 +221,23 @@ body:has(.network) .toolbar{position:static}
 .allsrc .where{font-weight:600}
 .allsrc .note{color:var(--muted);flex-basis:100%}
 .srcinfo{margin-bottom:16px}
+
+/* Info-Seite zur Kaiju-Karte */
+.info p,.info li{line-height:1.6}
+.info-intro{color:var(--muted)}
+.info-intro b{color:var(--text)}
+.legend{padding-left:18px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink);margin:0 2px 0 6px}
+.info-toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px}
+.info-toc a{font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;background:var(--panel)}
+.cat{border-top:1px solid var(--line);padding:22px 0 10px;scroll-margin-top:12px}
+.cat h2{margin:0 0 4px;font-size:22px}
+.cat-meta{color:var(--accent2);font-size:13px;margin-bottom:8px}
+.cat p{color:var(--muted);margin:8px 0}
+.cat p b{color:var(--text)}
+.cat-films{list-style:none;padding:0;margin:10px 0;display:grid;gap:4px}
+.cat-films a{display:flex;gap:8px;align-items:baseline;color:var(--text);text-decoration:none;padding:8px 10px;border-radius:10px;background:var(--panel);min-height:44px;box-sizing:border-box}
+.cat-films small{color:var(--accent);min-width:78px;font-size:12px}
+.cat-films span{color:var(--muted);font-size:13px;margin-left:auto}
+.maplink{display:inline-block;margin:4px 0 8px;color:var(--accent2);font-size:14px}
+.infolink{color:var(--accent2);font-size:14px;white-space:nowrap}
