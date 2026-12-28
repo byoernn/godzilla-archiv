@@ -1,15 +1,15 @@
 # Kaiju Archiv
 
-Statische Website mit Godzilla als Startansicht. Die Chronik sortiert alle Einträge nach Erscheinungsjahr, der Linienplan zeigt empfohlene Sichtungsfolgen. Durchgezogene Linien stehen für eine Sichtungsfolge. Der gestrichelte Übergang von Mothra (1961) zu Mothra vs. Godzilla (1964) ist optional. Die beiden amerikanischen Umschnitte bleiben separat erreichbar.
+Statische Website mit Godzilla als Startansicht. Die Chronik sortiert alle Einträge nach Erscheinungsjahr, die Kaiju-Karte zeigt empfohlene Sichtungsfolgen. Durchgezogene Linien stehen für eine Sichtungsfolge. Der gestrichelte Übergang von Mothra (1961) zu Mothra vs. Godzilla (1964) ist optional. Die beiden amerikanischen Umschnitte bleiben separat erreichbar.
 
 - Die Freitextsuche und die Kaiju-Auswahl öffnen von der Startansicht aus das gesamte Archiv. Danach lässt sich die Reihe einschränken.
-- Im Linienplan blättert der Player innerhalb einer Folge und überspringt alternative US-Fassungen. Die Einzelgeschichten haben keinen automatischen Nachfolger. In der Gesamtchronik folgt er den Erscheinungsjahren. Über den Rücklink bleiben Filter und Suche erhalten.
+- Auf der Kaiju-Karte blättert der Player innerhalb einer Folge und überspringt alternative US-Fassungen. Die Einzelgeschichten haben keinen automatischen Nachfolger. In der Gesamtchronik folgt er den Erscheinungsjahren. Über den Rücklink bleiben Filter und Suche erhalten.
 - Der Kaiju-Index enthält die wesentlichen Auftritte, keine vollständige Liste aller Archivbilder oder Cameos. Im Auswahlfeld zählt der genaue Name, im Suchfeld auch ein Teil des Namens.
-- O-Ton + UT steht für Originalton mit englischen Untertiteln. DE bezeichnet deutschen Ton. „Im Archiv abspielbar“ beschränkt die Auswahl auf den eigenen Webplayer. Bei externen MKVs muss die Spur im eigenen Player gewählt werden.
+- Tags zeigen kurz, was es gibt: JP, EN, KO … für den Originalton, EN-SUB oder DE-SUB für Untertitel, EN-DUB oder DE-DUB für Synchronfassungen, STUMM für Stummfilme. Beispiel: JP · EN-SUB · DE-DUB. „UT offen“ heißt, der Originalton mit Untertiteln fehlt noch. „Quelle offen“ heißt, es gibt noch gar keine Quelle. „Im Archiv abspielbar“ beschränkt die Auswahl auf den eigenen Webplayer. Bei externen MKVs muss die Spur im eigenen Player gewählt werden.
 
 ## Serien und weitere Filme am 28.12.2026
 
-29 Filme, neun Kurzfilme und elf aufklappbare Serien ergänzen den Bestand auf 116 Einträge. Die Godzilla-Startansicht bleibt bei den 41 bisherigen Filmen. Im Linienplan und unter „Alle nach Jahr“ zeigen Serien ihre Staffel- und Folgenliste. Der Rücklink öffnet die gewählte Folge wieder. Die Suche erfasst auch Episodentitel und Codes wie S01E04.
+29 Filme, neun Kurzfilme und elf aufklappbare Serien ergänzen den Bestand auf 116 Einträge. Die Godzilla-Startansicht bleibt bei den 41 bisherigen Filmen. Auf der Kaiju-Karte und unter „Alle nach Jahr“ zeigen Serien ihre Staffel- und Folgenliste. Der Rücklink öffnet die gewählte Folge wieder. Die Suche erfasst auch Episodentitel und Codes wie S01E04.
 
 | Serie | Mit Originalton und englischen UT | Erfasst |
 | --- | ---: | ---: |
@@ -31,7 +31,23 @@ Acht zusätzliche Filme und zwei Kurzfilme haben Quellen. The Lost World ist ein
 
 Für die Ergänzungen wurden 129 MP4-Quellen auf archive.org und fünf Bilibili-Videos im Browser bis zum Wiedergabestart getestet. Sprachangaben beruhen auf Uploadbeschreibungen, Untertiteldateien und Bildstichproben. Kein vollständiger Film- oder Synchronitätstest. Quellen können sich ändern und regional gesperrt sein. Auf BitChute starteten Shin Ultraman und eine zusätzliche kolorierte Fassung von Godzilla (1954) mit sichtbaren englischen Untertiteln. Gammera the Invincible ergänzt Gamera als englischer US-Umschnitt. Bei Shin Ultraman gelang auf archive.org trotz erreichbarer Videodatei kein Start. Dailymotion und YouTube lieferten bei den geprüften Kandidaten keinen bestätigten Start mit passenden Untertiteln.
 
-Neue Tonfilme brauchen zuerst eine Originalfassung mit englischen Untertiteln. Deutsche Synchronfassungen haben danach Vorrang vor englischen. Für die neuen Titel konnte keine passende Kombination mit deutscher Tonspur bestätigt werden. Auch reine Synchronfassungen und unbestätigte Uploads bleiben deshalb außen vor.
+Diese Regel gilt seit dem Abschnitt „Fassungen und neue Titel“ nicht mehr. Die neue Regel steht dort.
+
+## Fassungen und neue Titel am 28.12.2026
+
+Regel: Ein fremdsprachiger Film braucht als Mindestanforderung den Originalton mit englischen oder deutschen Untertiteln. Englische Originale und Stummfilme erfüllen die Regel ohne Untertitel. Synchronfassungen (DUB, Deutsch) und Fassungen ohne Untertitel stehen als zusätzliche Wahl bereit. Fehlt der Originalton mit Untertiteln, zeigen Liste und Karte „UT offen“. Die Rangfolge ist: Originalton mit Untertiteln, englisches Original, EN-DUB, DE-DUB, Originalton ohne Untertitel.
+
+- 15 neue Einträge: Half Human, The H-Man, Battle in Outer Space, The X from Outer Space, Latitude Zero, Gorgo, Reptilicus, It Came from Beneath the Sea, 20 Million Miles to Earth, Big Man Japan, The Mighty Kong, Kong: King of Atlantis, Kong: Return to the Jungle sowie die Serien Ultraseven (49 Folgen) und Kong: The Animated Series (40 Folgen).
+- Quellen für 23 bisher leere Einträge, darunter King Kong (1933), Son of Kong, Mighty Joe Young, Them!, Gappa, Yongary, die Daimajin-Fortsetzungen, King Kong (1976, 1986, 2005), Ultraman: Rising, Gamera vs. Jiger, Gamera: Super Monster und sechs Godzilla-Kurzfilme.
+- Alle Folgen von Godzilla (Hanna-Barbera) und Godzilla: The Series, die erste Folge von Skull Island und die offizielle Farbfassung von Ultra Q.
+- Englische Synchronfassungen für 14 Tōhō- und Gamera-Filme sowie colorized Fassungen von King Kong, Mighty Joe Young, Them!, Varan, Half Human und zwei Harryhausen-Filmen.
+- Deutsche Fassungen aus den Anolis-DVDs (Item `godzilla-anolis`) für 18 Filme. Bei Doppel-DVDs ist die deutsche Kinofassung von Disc 2 verknüpft. Bei Einzel-DVDs ist die Tonspur der MP4 noch nicht angehört.
+- Ultraseven liegt als MKV mit englischen Untertiteln vor. Die Webfassung derselben Datei hat keine Untertitel. Folge 12 ist seit 1970 gesperrt.
+- Dailymotion ist als vierte Plattform eingebunden und läuft eingebettet auf der Seite. Erster Eintrag: die japanische Fassung von Gamera vs. Jiger.
+
+Eine Quelle, aber noch keinen Originalton mit Untertiteln haben Gamera vs. Jiger, Gamera: Super Monster, die Daimajin-Fortsetzungen, Yongary, Orochi, Troll, Battle in Outer Space, die Anime-Trilogie, Godzilla Minus Zero und die sechs Kurzfilme. Ohne jede Quelle bleiben Gamera vs. Viras, The Beast from 20,000 Fathoms, The Host, Cloverfield, beide Pacific-Rim-Filme, Kong: Skull Island, Rampage, Fest Godzilla II: Tokyo Vanishing, Monarch und Pacific Rim: The Black.
+
+Die Dateien wurden über die Metadaten von archive.org ausgewählt: Laufzeit, abspielbare MP4 und Sprachangabe des Uploads. Die Seiten liefen im Browsertest ohne Fehler. Die Videos selbst ließen sich in der Testumgebung nicht abspielen, weil die Videoserver von archive.org dort gesperrt sind.
 
 ## Prüfung der 26 Ergänzungen am 27.12.2026
 
@@ -44,6 +60,7 @@ Für Gamera vs. Viras, Gamera vs. Jiger, Gamera: Super Monster und Kong: Skull I
 ## Entwicklung
 
 - `program.js` enthält Filme, Kurzfilme, Serien und Episodentitel. Die Folgenlisten orientieren sich an den Serienartikeln der englischen Wikipedia und den Uploadangaben des Internet Archive.
+- `quellen.js` ergänzt weitere archive.org-Fassungen, auch für ältere Einträge.
 - `streams.js` ordnet Filme und einzelne Folgen den Dateien im Internet Archive zu.
 - `library.js` verbindet Katalog, Kaiju, externe Player und Quellen. `episodes.js` erzeugt die aufklappbaren Listen.
 - `watch.html?film=zone&ep=4` öffnet die vierte Folge. Die Nummer zählt staffelübergreifend.
@@ -52,14 +69,14 @@ Lokal mit `python -m http.server` starten. `node check-catalog.cjs` prüft Zuord
 
 - `extra.js` enthält die Ergänzungen mit Archive.org-Kennung und Dateinamen.
 - `paths.js` enthält Sichtungsfolgen, Suchnamen und Kaiju.
-- `map.js` zeichnet den responsiven Linienplan. `?view=tree` bleibt für ältere Links gültig.
+- `map.js` zeichnet die responsive Kaiju-Karte (früher „Linienplan“). `?view=tree` bleibt für ältere Links gültig.
 - `catalog.js` steuert Ansichten, Suche und Filter.
 - `index.html`: Filmliste mit Suche und Filtern
 - `watch.html?film=<id>`: Anschauen-Seite
 - `films.js`: Filmdaten mit den archive.org-Quellen (Item, Datei, Fassung)
 - `subs/`: Untertitel (WebVTT), umgewandelt aus den SRT-Dateien der archive.org-Items. Sie liegen hier, weil archive.org keine CORS-Header für Untertitel sendet.
 
-Diese Seite hostet keine Videos, sie verweist auf das Internet Archive, Bilibili und BitChute.
+Diese Seite hostet keine Videos, sie verweist auf das Internet Archive, Dailymotion, Bilibili und BitChute.
 
 ## Lizenz
 

@@ -12,11 +12,11 @@
 <body>
 <header class="site wrap">
   <div class="brand"><h1>KAIJU <span>ARCHIV</span></h1><div class="ja">怪獣 1925 – heute</div></div>
-  <p class="lead">Folge Godzilla ab 1954 oder entdecke im Linienplan, welche Geschichten du unabhängig sehen kannst.</p>
+  <p class="lead">Folge Godzilla ab 1954 oder entdecke auf der Kaiju-Karte, welche Geschichten zusammengehören.</p>
   <nav class="tabs" aria-label="Ansicht">
     <button class="chip" data-view="main">Godzilla</button>
     <button class="chip" data-view="all">Alle nach Jahr</button>
-    <button class="chip" data-view="tree">Linienplan</button>
+    <button class="chip" data-view="tree">Kaiju-Karte</button>
   </nav>
 </header>
 <div class="toolbar">
@@ -27,9 +27,9 @@
     </select>
     <select id="kaiju" aria-label="Kaiju"><option value="">Alle Kaiju</option></select>
     <div class="chips" id="filters" role="group" aria-label="Fassungen">
-      <button class="chip" data-f="sub">O-Ton + UT</button>
-      <button class="chip" data-f="de">Deutsch</button>
-      <button class="chip" data-f="dub">DUB</button>
+      <button class="chip" data-f="sub">EN-SUB</button>
+      <button class="chip" data-f="dub">EN-DUB</button>
+      <button class="chip" data-f="de">DE-DUB</button>
       <button class="chip" data-f="color">Colorized</button>
       <button class="chip" data-f="play">Im Archiv abspielbar</button>
     </div>
@@ -54,6 +54,7 @@
 <script src="extra.js"></script>
 <script src="program.js"></script>
 <script src="streams.js"></script>
+<script src="quellen.js"></script>
 <script src="library.js"></script>
 <script src="paths.js"></script>
 <script src="common.js"></script>

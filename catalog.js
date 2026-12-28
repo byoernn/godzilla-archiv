@@ -30,9 +30,9 @@ function matches(f) {
 }
 function badges(f) {
   const {langs,pics} = availability(f);
-  const items = [['sub','O-Ton + UT'],['de','DE'],['en','EN'],['dub','DUB'],['ja','JP'],['silent','Zwischentitel']];
-  if (!f.sources.length) return '<span class="b pending">O-Ton + UT offen</span>';
-  const labels = items.filter(([key])=>langs.has(key));
+  if (!f.sources.length) return '<span class="b pending">Quelle offen</span>';
+  const labels = langTags(f).map(t=>[tagClass(t),t]);
+  if (needsSubtitles(f)) labels.unshift(['pending','UT offen']);
   if (pics.has('color')) labels.push(['color','Colorized']);
   if (pics.has('bw')) labels.push(['bw','S/W']);
   for (const name of new Set(f.sources.map(s=>s.platform).filter(Boolean))) labels.push(['platform',name+' ↗']);
@@ -69,7 +69,7 @@ function render() {
   $('count').textContent = found.length+' von '+films.length+' Einträgen';
   $('guide').textContent = view === 'tree'
     ? 'Serien aufklappen, um Folgen zu wählen. Linien zeigen die Reihenfolge, gestrichelte Verbindungen sind optional.'
-    : 'Nach Ersterscheinung · UT = englische Untertitel · DE = deutsche Tonspur · ↗ = externer Webplayer · MKV = externer Player';
+    : 'Nach Ersterscheinung · JP, EN … = Originalton · EN-SUB = englische Untertitel · EN-DUB, DE-DUB = Synchronfassung · UT offen = Originalton mit Untertiteln fehlt · ↗ = externer Webplayer · MKV = externer Player';
   let html = '';
   if (view === 'tree') {
     html = found.length ? lineMap(found,p) : '';

@@ -28,7 +28,20 @@ const features = [
   ["rampage",2018,"Rampage","International","George, Lizzie, Ralph"],
   ["shin-ultra",2022,"Shin Ultraman","Ultra","Ultraman, Neronga, Gabora, Zetton, Mefilas"],
   ["troll",2022,"Troll","International","Troll"],
-  ["rising",2024,"Ultraman: Rising","Ultra","Ultraman, Gigantron, Emi, Neronga"]
+  ["rising",2024,"Ultraman: Rising","Ultra","Ultraman, Gigantron, Emi, Neronga"],
+  ["halfhuman",1955,"Half Human","Tōhō","Yeti"],
+  ["beneath",1955,"It Came from Beneath the Sea","Historisch","Riesenkrake"],
+  ["twenty",1957,"20 Million Miles to Earth","Historisch","Ymir"],
+  ["hman",1958,"The H-Man","Tōhō","H-Man"],
+  ["battle-space",1959,"Battle in Outer Space","Tōhō","Natal"],
+  ["gorgo",1961,"Gorgo","International","Gorgo, Ogra"],
+  ["reptilicus",1961,"Reptilicus","International","Reptilicus"],
+  ["xspace",1967,"The X from Outer Space","International","Guilala"],
+  ["latitude",1969,"Latitude Zero","Tōhō","Riesenratten, Griffon, Fledermausmenschen"],
+  ["mighty-kong",1998,"The Mighty Kong","King Kong","King Kong"],
+  ["kong-atlantis",2005,"Kong: King of Atlantis","King Kong","Kong, Reptilla"],
+  ["kong-jungle",2006,"Kong: Return to the Jungle","King Kong","Kong"],
+  ["bigman",2007,"Big Man Japan","International","Daisato, Strangling Monster, Leaping Monster, Stink Monster"]
 ];
 const shorts = [
   ["fest1",2020,"Godzilla Appears at Godzilla Fest","Godzilla"],
@@ -52,7 +65,9 @@ const shows = [
   ["monarch",2023,"Monarch: Legacy of Monsters","MonsterVerse","Godzilla, King Kong, Ion Dragon, Frost Vark, Titan X",[10,10]],
   ["skull-tv",2023,"Skull Island","MonsterVerse","King Kong, Kraken, Dog",[8]],
   ["black",2021,"Pacific Rim: The Black","Pacific Rim","Copperhead, Apex, Atlas Destroyer",[7,7]],
-  ["chibi",2023,"Chibi Godzilla Raids Again · Staffel 1","Godzilla","Chibi Godzilla, Chibi Mechagodzilla, Chibi Mothra, Chibi Ghidorah",[13]]
+  ["chibi",2023,"Chibi Godzilla Raids Again · Staffel 1","Godzilla","Chibi Godzilla, Chibi Mechagodzilla, Chibi Mothra, Chibi Ghidorah",[13]],
+  ["ultraseven",1967,"Ultraseven","Ultra","Ultraseven, Eleking, King Joe, Pandon, Metron, Windom",[49]],
+  ["kong-tas",2000,"Kong: The Animated Series","King Kong","Kong, Chiros, Lord Ramone",[20,20]]
 ];
 const episodeNames = {
   "zone": ["Destroy The Terror-Beast Missile!","Attack! Destro-King","Strike! Garoga's Underground Base","Invasion! Garoga's Grand Army","Part 1 Attack King Ghidorah!","Part 2 King Ghidorah's Counterattack!","Zone Fighter's Critical Moment","Defeat The Invader Of Fear!","Find The Secret Of The Red Spider!","Zone Fighter, Destroyed!","In a Hair's Breadth- The Roar Of Godzilla","The Terror-Beast Base- Invade The Earth","Hair-Raising! The Birthday Of Terror","Rampage! The Garoga Boys Attack Force","It's Sinking! Godzilla, Save Tokyo","Terrifying Attack! The Garoga Robot","Go! Fighter, Scramble","Command- Destroy The Japanese Islands","Order- Destroy The Earth With Comet K","Fierce Fight! Can You Hear Fighter's Song?","Invincible! Godzilla Rages","Counterattack! Defeat Super Jikiro","Secret of the Great Terror-Beast Bakugon","Defeat The Needle Shooting Terror-Beast Needlar","Carnage! Zone and Godzilla vs. the Allied Terror-Beasts","Pulverize! The Garoga Gamma-X Strategy"],
@@ -65,5 +80,7 @@ const episodeNames = {
   "monarch": ["Aftermath","Departure","Secrets and Lies","Parallels and Interiors","The Way Out","Terrifying Miracles","Will the Real May Please Stand Up?","Birthright","Axis Mundi","Beyond Logic","Cause and Effect","Resonance","Secrets","Trespass","Furusato","Requiem","String Theory","Separate Ways","Ends of the Earth","Where We Belong"],
   "skull-tv": ["Maritime Pilot","The Last Blank Space on the Map","What's Up, Croc?","Breakfast Fit for a Kong","Doggone It","Terms of Endearment","You're Not a King, You're Just a Stupid Animal","You'll Never Catch a Monkey That Way"],
   "black": ["From the Shadows","Into the Black","Bogan","Up and Running","Escaping Bogan","Boneyard","Showdown","Boy","The Never Never","Divide","Sisters of the Kaiju","Mind, Body, Soul","The Twilight Run","Final Approach"],
-  "chibi": ["Chibi Godzilla of Monster Island","The Scariest Three Headed God, Chibi Ghidorah","The Resplendent Maiden Chibi Mothra","Ruler of the Skies Chibi Rodan","Monster Study Session","The Roaring Dragon Chibi Anguirus","All Chibi Monsters Attack","The Sage of Grudges Chibi Hedorah","The Bewitching Rose Chibi Biollante","Chibi Godzilla's Second Form","An All Chibi Monster Chorus","The War at Low Tide","A Mighty Monster's Instinct"]
+  "chibi": ["Chibi Godzilla of Monster Island","The Scariest Three Headed God, Chibi Ghidorah","The Resplendent Maiden Chibi Mothra","Ruler of the Skies Chibi Rodan","Monster Study Session","The Roaring Dragon Chibi Anguirus","All Chibi Monsters Attack","The Sage of Grudges Chibi Hedorah","The Bewitching Rose Chibi Biollante","Chibi Godzilla's Second Form","An All Chibi Monster Chorus","The War at Low Tide","A Mighty Monster's Instinct"],
+  "ultraseven": ["The Invisible Challenger", "The Green Terror", "Secret of the Lake", "NS Max, Respond!", "Vanished Time", "Dark Zone", "Space Prisoner 303", "The Marked Town", "Android Zero Directive", "The Suspicious Neighbor", "Fly To Demon Mountain", "From Another Planet with Love (gesperrt)", "The Man Who Came From V3", "Westward, Ultra Guard (Part 1)", "Westward, Ultra Guard (Part 2)", "The Eye Shining in the Darkness", "Deep In The Earth, Go! Go! Go!", "Escape From Space X", "Project Blue", "Defeat Seismic Source X", "Pursue The Undersea Base", "Human Farms", "Search for Tomorrow", "Return to the North!", "Showdown At 140 Degrees Below Zero", "Super Weapon R1", "Operation Cyborg", "Sprint 700 KM!", "The Earthling All Alone", "Glory For Whom", "The Flower Where The Devil Dwells", "The Strolling Planet", "The Invading Dead", "The Vanishing City", "Lunar Horror", "A Lethal 0.1 Seconds", "The Stolen Ultra Eye", "The Courageous Battle", "The Seven Assassination Plan (Part 1)", "The Seven Assassination Plan (Part 2)", "Challenge From Underwater", "Messenger of Nonmalt", "Nightmare of Planet No.4", "The Dreaded Super Ape-Man", "The Saucers Has Come", "The Showdown of Dan vs Seven", "Who Are You", "The Biggest Invasion In History (Part 1)", "The Biggest Invasion In History (Part 2)"],
+  "kong-tas": ["The Return (Pt. 1)", "The Return (Pt. 2)", "Primal Power", "Dark Forces Rising", "The Giant Claw Robberies", "Dragon Fire", "Mistress of the Game", "Reborn", "The Infinity Stone", "Night of the Talons", "Howling Jack", "The Hidden Fears", "The Sleeping City", "Top of the World", "Master of Souls", "Billy", "Enlil's Wrath", "Indian Summer", "Welcome to Ramone's", "DNA Land", "Curse of the Dragon", "Blue Stars", "Renewal", "Chiro's Child", "The Aquanauts", "Cobra God", "Windingo", "Dangerous Melody", "Green Fear", "Twilight of the Gods", "Framed", "The Invisible Threat", "Sir James Alex Legacy", "Lies", "Return to the Red Woods", "Sacred Songs", "Apocalypse", "Quetzalcoatl", "13th Stone", "Interview With a Monkey"]
 };

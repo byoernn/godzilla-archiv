@@ -18,17 +18,22 @@ const bili = {
   'g-rebirth-6':'4788442499783168'
 };
 function platformUrl(s) {
-  const base = s.platform==='BitChute' ? 'https://www.bitchute.com/video/' : 'https://www.bilibili.tv/en/video/';
+  const base = {BitChute:'https://www.bitchute.com/video/', Dailymotion:'https://www.dailymotion.com/video/'}[s.platform]
+    || 'https://www.bilibili.tv/en/video/';
   return base+s.videoId;
 }
+// Untertiteldateien liegen im Ordner subs, weil archive.org .srt ohne CORS ausliefert.
+const subtitleFiles = {SPACEAMOEBAJapEngSub:'amoeba', gfest5:'fest5', 'gappa-the-triphibian-monsters-1967':'gappa'};
+const defaultNotes = {sub:'Originalton · englische UT', dub:'Englische Synchronfassung', en:'Englisches Original',
+  de:'Deutsche Synchronfassung', ja:'Japanisch ohne Untertitel'};
 function sourcesFor(key) {
   if (bili[key]) return [{platform:'Bilibili',videoId:bili[key],external:true,
     lang:'sub',pic:'orig',tracks:[],note:'Japanisch · englische UT im Bild'}];
-  return (archiveStreams[key] || []).map(([item,file,min,size,lang,pic,note])=>{
-    const sub = item==='SPACEAMOEBAJapEngSub' ? 'amoeba' : item==='gfest5' ? 'fest5' : '';
+  return (archiveStreams[key] || []).map(([item,file,min,size,lang,pic,note,extra])=>{
+    const sub = subtitleFiles[item];
     const tracks = sub ? [{lang:'eng',src:'subs/'+sub+'.eng.vtt'}] : [];
-    return {item,file,min,size,lang,pic,tracks,stream:file,
-      note:note || (lang==='sub' ? 'Japanisch · englische UT' : 'Englische Synchronfassung')};
+    return {item,file,min,size,lang,pic,tracks,stream:file,...extra,
+      note:note || defaultNotes[lang] || ''};
   });
 }
 function register([id,year,title,line,cast,counts],kind) {
@@ -47,6 +52,9 @@ function register([id,year,title,line,cast,counts],kind) {
 features.forEach(row=>register(row,'Film'));
 shorts.forEach(([id,year,title,cast])=>register([id,year,title,'Godzilla',cast],'Kurzfilm'));
 shows.forEach(row=>register(row,'Serie'));
+// Ältere Einträge aus films.js und extra.js bekommen zusätzliche Fassungen angehängt.
+const registered = new Set([...features,...shorts,...shows].map(row=>row[0]));
+for (const f of window.FILMS) if (!registered.has(f.id)) f.sources.push(...sourcesFor(f.id));
 // Keep the platform's public player URL stable when media hosts change.
 function addBitChute(id,videoId,pic='orig',lang='sub',note='Japanisch · englische UT im Bild') {
   const film=window.FILMS.find(f=>f.id===id);
@@ -55,6 +63,11 @@ function addBitChute(id,videoId,pic='orig',lang='sub',note='Japanisch · englisc
 addBitChute('shin-ultra','xVXXEp1WqlDo');
 addBitChute('godzilla-1954','VdiqTDOjYbRN','color');
 addBitChute('gamera','t8BK8JRC5CNQ','orig','dub','Gammera the Invincible · englischer US-Umschnitt');
+// Dailymotion erlaubt das Einbetten. Der Player läuft deshalb direkt auf der Seite.
+function addDailymotion(id,videoId,lang,pic,note) {
+  window.FILMS.find(f=>f.id===id).sources.push({platform:'Dailymotion',videoId,external:true,embed:true,lang,pic,tracks:[],note:'Dailymotion · '+note});
+}
+addDailymotion('jiger','x9769v4','ja','orig','Japanische Fassung · Untertitel ungeprüft');
 function episodeName(ep) { return ep.code+' · '+ep.title; }
 function formatMatches(f,filters) {
   const sources=f.sources.filter(s=>(!filters.has('play') || !s.external) && (!filters.has('color') || s.pic==='color'));
@@ -64,4 +77,31 @@ function formatMatches(f,filters) {
 function choiceFor(f,filters) {
   const prefs=['sub','de','dub'].filter(k=>filters.has(k));
   return f.sources.find(s=>(!prefs.length||prefs.includes(s.lang)) && (!filters.has('color')||s.pic==='color') && (!filters.has('play')||!s.external));
+}
+// Mindestanforderung: Originalton mit Untertiteln. Englische Originale und Stummfilme erfüllen sie ohne UT.
+function needsSubtitles(f) {
+  if (alternatives.has(f.id)) return false;
+  return !f.sources.some(s=>['sub','en','silent'].includes(s.lang));
+}
+// Kurze Tags: Originalton, Untertitel, Synchronfassung, zum Beispiel JP · EN-SUB · DE-DUB.
+const originalLanguage = {pulgasari:'KO', yongary:'KO', host:'KO', peking:'ZH', troll:'NO'};
+function audioCode(f) {
+  return originalLanguage[f.id] || (f.sources.some(s=>s.lang==='en') ? 'EN' : 'JP');
+}
+function sourceTags(s,f) {
+  const code=audioCode(f);
+  return {sub:[code,'EN-SUB',...(/deutsche UT/.test(s.note||'')?['DE-SUB']:[])], en:['EN'], dub:['EN-DUB'],
+    de:['DE-DUB'], ja:[code], silent:['STUMM']}[s.lang] || [];
+}
+function langTags(f) {
+  const all=new Set(f.sources.flatMap(s=>sourceTags(s,f)));
+  const rank=t=>t.endsWith('-DUB')?2:t.endsWith('-SUB')?1:0;
+  return [...all].sort((a,b)=>rank(a)-rank(b));
+}
+function langLabel(lang,f) {
+  const s=f.sources.find(x=>x.lang===lang);
+  return s ? sourceTags(s,f).join(' · ') : lang;
+}
+function tagClass(tag) {
+  return tag==='DE-DUB'?'de':tag.endsWith('-DUB')?'dub':tag.endsWith('-SUB')?'sub':tag==='STUMM'?'ja':'en';
 }

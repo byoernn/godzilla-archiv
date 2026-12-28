@@ -38,13 +38,14 @@
   <div class="srcinfo" id="info"></div>
 </main>
 <footer class="wrap">
-  Bilibili und BitChute öffnen sich in einem neuen Tab. Weitere Videos kommen vom <a href="https://archive.org">Internet Archive</a>. Wenn ein Video nicht startet, probiere den archive.org-Player oder eine andere Quelle.
+  Dailymotion läuft direkt auf der Seite, Bilibili und BitChute öffnen sich in einem neuen Tab. Weitere Videos kommen vom <a href="https://archive.org">Internet Archive</a>. Wenn ein Video nicht startet, probiere den archive.org-Player oder eine andere Quelle.
 </footer>
 
 <script src="films.js"></script>
 <script src="extra.js"></script>
 <script src="program.js"></script>
 <script src="streams.js"></script>
+<script src="quellen.js"></script>
 <script src="library.js"></script>
 <script src="paths.js"></script>
 <script src="common.js"></script>
@@ -59,7 +60,7 @@ if (selected) {
   document.getElementById('episode-controls').hidden=false;
   const picker=document.getElementById('choose-episode');
   for(const ep of entry.episodes) {
-    picker.add(new Option(episodeName(ep)+(ep.sources.length?'':' · UT offen'),ep.ep,false,ep===selected));
+    picker.add(new Option(episodeName(ep)+(ep.sources.length?(needsSubtitles(ep)?' · UT offen':''):' · Quelle offen'),ep.ep,false,ep===selected));
   }
   picker.onchange=()=>location.assign(watchLink(entry.episodes[picker.selectedIndex],params));
 }
@@ -67,7 +68,8 @@ let state = { pic: params.get('pic'), lang: params.get('lang'), src: +(params.ge
 
 document.title = entry.title + (selected ? ' · '+episodeName(selected) : '') + ' (' + entry.year + ') – Kaiju Archiv';
 document.getElementById('title').textContent = selected ? entry.title+' · '+episodeName(selected) : entry.title;
-document.getElementById('meta').textContent = entry.year + ' · ' + entry.title_ja + ' · ' + entry.era;
+document.getElementById('meta').textContent = entry.year + ' · ' + entry.title_ja + ' · ' + entry.era +
+  (film.sources.length && needsSubtitles(film) ? ' · Originalton mit Untertiteln noch offen' : '');
 document.querySelector('.back').href = 'index.html?' + catalogParams(params) +
   (selected ? '#episode-'+entry.id+'-'+selected.ep : params.get('view')==='tree' ? '#stop-'+film.id : '');
 document.getElementById('cast').innerHTML = (selected && !episodeCast[entry.id] ? 'Kaiju der Serie · ' : '') + film.cast.map(name =>
@@ -77,7 +79,7 @@ const ordered = route.filter(f => !alternatives.has(f.id));
 const pos = selected ? selected.ep-1 : ordered.findIndex(f => f.id === film.id);
 const [group, guide,, independent] = paths[entry.path] || [entry.line,''];
 document.getElementById('route').innerHTML =
-  `<b>${esc(group)} · ${pos<0?'US-Umschnitt':!selected && independent?'Einzeln':(pos+1)+' / '+ordered.length}</b> · ${esc(guide)} <a href="index.html?view=tree#${selected?'episode-'+entry.id+'-'+selected.ep:'stop-'+film.id}">Im Linienplan</a>`;
+  `<b>${esc(group)} · ${pos<0?'US-Umschnitt':!selected && independent?'Einzeln':(pos+1)+' / '+ordered.length}</b> · ${esc(guide)} <a href="index.html?view=tree#${selected?'episode-'+entry.id+'-'+selected.ep:'stop-'+film.id}">Auf der Kaiju-Karte</a>`;
 const sequence = selected ? route : params.get('view') === 'tree' || params.get('line') === 'MonsterVerse' ? (independent ? [film] : pos<0 ? route : ordered) :
   params.get('view') === 'all' && !params.get('line') ? films : films.filter(f => f.line === film.line);
 const navigation = !selected && (!params.get('view') || params.get('view')==='main') && !params.get('kind')
@@ -108,7 +110,7 @@ function seg(el, keys, labels, current, enabled, onPick) {
   el.innerHTML = '';
   keys.forEach(k => {
     const b = document.createElement('button');
-    b.type = 'button'; b.textContent = labels[k].label; b.title = labels[k].long || labels[k].label;
+    b.type = 'button'; b.textContent = labels === LANGS ? langLabel(k, film) : labels[k].label; b.title = labels[k].long || labels[k].label;
     b.setAttribute('aria-pressed', k === current);
     b.disabled = !enabled(k);
     b.onclick = () => onPick(k);
@@ -138,9 +140,12 @@ function render(keepTime) {
     document.getElementById('mode').hidden=true;
     document.getElementById('subs').disabled=true;
     document.getElementById('subs').innerHTML=s.lang==='sub' ? '<option>Englisch im Bild</option>' : '<option>Keine bestätigt</option>';
-    document.getElementById('player').innerHTML=`<div class="external"><p>${esc(selected ? episodeName(selected) : entry.title)}</p>
+    document.getElementById('player').innerHTML = s.embed
+      ? `<iframe src="https://www.dailymotion.com/embed/video/${encodeURIComponent(s.videoId)}" title="${esc(entry.title)}"
+          allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+      : `<div class="external"><p>${esc(selected ? episodeName(selected) : entry.title)}</p>
       <a class="btn primary" target="_blank" rel="noopener" href="${esc(link)}">Auf ${esc(s.platform)} abspielen ↗</a></div>`;
-    document.getElementById('info').textContent=s.note+' · externer Videoplayer';
+    document.getElementById('info').textContent=s.note+(s.embed?' · eingebetteter Player':' · externer Videoplayer');
     updateUrl();
     return;
   }
@@ -201,7 +206,7 @@ function render(keepTime) {
 
   const hint = state.embed && s.tracks.length ? ' Hinweis: Im archive.org-Player können bei Sammlungen falsche Untertitel erscheinen. Für die richtigen Untertitel nimm den eigenen Player.' : '';
   document.getElementById('info').innerHTML =
-    `<b>${esc(PICS[s.pic].label)} · ${esc(LANGS[s.lang].long)}</b><br>` +
+    `<b>${esc(sourceTags(s,film).join(' · '))} · ${esc(PICS[s.pic].label)} · ${esc(LANGS[s.lang].long)}</b><br>` +
     `Quelle: <a href="${detailsUrl(s.item)}" target="_blank" rel="noopener">${esc(s.title || s.item)}</a><br>` +
     `Datei: <code>${esc(s.file)}</code> · ca. ${s.min} Min. · ${fmtSize(s.size)}` + esc(hint);
   updateUrl();
