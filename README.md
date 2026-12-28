@@ -27,9 +27,9 @@ Statische Website mit Godzilla als Startansicht. Die Chronik sortiert alle Eintr
 
 114 von 233 Folgen haben eine Quelle. Gamera Rebirth öffnet Folgen 1–3 und 5–6 direkt im Bilibili-Webplayer. Der Kaiju-Index berücksichtigt bei Zone Fighter, Ultra Q, Ultraman und Gamera Rebirth ausgewählte Auftritte pro Folge. Bei den übrigen Serien gilt er für die ganze Serie.
 
-Sieben zusätzliche Filme und zwei Kurzfilme haben Quellen. The Lost World ist ein Stummfilm mit englischen Zwischentiteln, auch koloriert verfügbar. Ultra Q Folge 3 bietet zusätzlich eine kolorierte englische Synchronfassung. Fest Godzilla 5 startet im Mitschnitt bei 07:09, die englischen Untertitel wurden maschinell übersetzt.
+Acht zusätzliche Filme und zwei Kurzfilme haben Quellen. The Lost World ist ein Stummfilm mit englischen Zwischentiteln, auch koloriert verfügbar. Ultra Q Folge 3 bietet zusätzlich eine kolorierte englische Synchronfassung. Fest Godzilla 5 startet im Mitschnitt bei 07:09, die englischen Untertitel wurden maschinell übersetzt.
 
-Für die Ergänzungen wurden 129 MP4-Quellen auf archive.org und fünf Bilibili-Videos im Browser bis zum Wiedergabestart getestet. Sprachangaben beruhen auf Uploadbeschreibungen, Untertiteldateien und Bildstichproben. Kein vollständiger Film- oder Synchronitätstest. Quellen können sich ändern und regional gesperrt sein. Bei Shin Ultraman gelang trotz erreichbarer Videodatei kein Start. Dailymotion und YouTube lieferten bei den geprüften Kandidaten keinen bestätigten Start mit passenden Untertiteln.
+Für die Ergänzungen wurden 129 MP4-Quellen auf archive.org und fünf Bilibili-Videos im Browser bis zum Wiedergabestart getestet. Sprachangaben beruhen auf Uploadbeschreibungen, Untertiteldateien und Bildstichproben. Kein vollständiger Film- oder Synchronitätstest. Quellen können sich ändern und regional gesperrt sein. Auf BitChute starteten Shin Ultraman und eine zusätzliche kolorierte Fassung von Godzilla (1954) mit sichtbaren englischen Untertiteln. Gammera the Invincible ergänzt Gamera als englischer US-Umschnitt. Bei Shin Ultraman gelang auf archive.org trotz erreichbarer Videodatei kein Start. Dailymotion und YouTube lieferten bei den geprüften Kandidaten keinen bestätigten Start mit passenden Untertiteln.
 
 Neue Tonfilme brauchen zuerst eine Originalfassung mit englischen Untertiteln. Deutsche Synchronfassungen haben danach Vorrang vor englischen. Für die neuen Titel konnte keine passende Kombination mit deutscher Tonspur bestätigt werden. Auch reine Synchronfassungen und unbestätigte Uploads bleiben deshalb außen vor.
 
@@ -59,7 +59,7 @@ Lokal mit `python -m http.server` starten. `node check-catalog.cjs` prüft Zuord
 - `films.js`: Filmdaten mit den archive.org-Quellen (Item, Datei, Fassung)
 - `subs/`: Untertitel (WebVTT), umgewandelt aus den SRT-Dateien der archive.org-Items. Sie liegen hier, weil archive.org keine CORS-Header für Untertitel sendet.
 
-Diese Seite hostet keine Videos, sie verweist auf das Internet Archive und Bilibili.
+Diese Seite hostet keine Videos, sie verweist auf das Internet Archive, Bilibili und BitChute.
 
 ## Lizenz
 

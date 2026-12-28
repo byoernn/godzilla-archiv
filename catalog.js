@@ -35,7 +35,8 @@ function badges(f) {
   const labels = items.filter(([key])=>langs.has(key));
   if (pics.has('color')) labels.push(['color','Colorized']);
   if (pics.has('bw')) labels.push(['bw','S/W']);
-  if (f.sources.some(s=>s.external)) labels.push(['pending','MKV extern']);
+  for (const name of new Set(f.sources.map(s=>s.platform).filter(Boolean))) labels.push(['platform',name+' ↗']);
+  if (f.sources.some(s=>s.external && !s.platform)) labels.push(['pending','MKV extern']);
   return labels.map(([key,label])=>`<span class="b ${key}">${label}</span>`).join('');
 }
 function card(f,p) {
@@ -68,7 +69,7 @@ function render() {
   $('count').textContent = found.length+' von '+films.length+' Einträgen';
   $('guide').textContent = view === 'tree'
     ? 'Serien aufklappen, um Folgen zu wählen. Linien zeigen die Reihenfolge, gestrichelte Verbindungen sind optional.'
-    : 'Nach Ersterscheinung · UT = englische Untertitel · DE = deutsche Tonspur · Bilibili ↗ = externer Webplayer · MKV = externer Player';
+    : 'Nach Ersterscheinung · UT = englische Untertitel · DE = deutsche Tonspur · ↗ = externer Webplayer · MKV = externer Player';
   let html = '';
   if (view === 'tree') {
     html = found.length ? lineMap(found,p) : '';

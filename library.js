@@ -17,7 +17,10 @@ const bili = {
   'g-rebirth-3':'4788442330961408', 'g-rebirth-5':'4788442446829056',
   'g-rebirth-6':'4788442499783168'
 };
-function platformUrl(s) { return 'https://www.bilibili.tv/en/video/'+s.videoId; }
+function platformUrl(s) {
+  const base = s.platform==='BitChute' ? 'https://www.bitchute.com/video/' : 'https://www.bilibili.tv/en/video/';
+  return base+s.videoId;
+}
 function sourcesFor(key) {
   if (bili[key]) return [{platform:'Bilibili',videoId:bili[key],external:true,
     lang:'sub',pic:'orig',tracks:[],note:'Japanisch · englische UT im Bild'}];
@@ -44,6 +47,14 @@ function register([id,year,title,line,cast,counts],kind) {
 features.forEach(row=>register(row,'Film'));
 shorts.forEach(([id,year,title,cast])=>register([id,year,title,'Godzilla',cast],'Kurzfilm'));
 shows.forEach(row=>register(row,'Serie'));
+// Keep the platform's public player URL stable when media hosts change.
+function addBitChute(id,videoId,pic='orig',lang='sub',note='Japanisch · englische UT im Bild') {
+  const film=window.FILMS.find(f=>f.id===id);
+  film.sources.push({platform:'BitChute',videoId,external:true,lang,pic,tracks:[],note:'BitChute · '+note});
+}
+addBitChute('shin-ultra','xVXXEp1WqlDo');
+addBitChute('godzilla-1954','VdiqTDOjYbRN','color');
+addBitChute('gamera','t8BK8JRC5CNQ','orig','dub','Gammera the Invincible · englischer US-Umschnitt');
 function episodeName(ep) { return ep.code+' · '+ep.title; }
 function formatMatches(f,filters) {
   const sources=f.sources.filter(s=>(!filters.has('play') || !s.external) && (!filters.has('color') || s.pic==='color'));

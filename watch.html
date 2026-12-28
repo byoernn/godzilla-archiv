@@ -38,7 +38,7 @@
   <div class="srcinfo" id="info"></div>
 </main>
 <footer class="wrap">
-  Bilibili öffnet sich in einem neuen Tab. Weitere Videos kommen vom <a href="https://archive.org">Internet Archive</a>. Wenn ein Video nicht startet, probiere den archive.org-Player oder eine andere Quelle.
+  Bilibili und BitChute öffnen sich in einem neuen Tab. Weitere Videos kommen vom <a href="https://archive.org">Internet Archive</a>. Wenn ein Video nicht startet, probiere den archive.org-Player oder eine andere Quelle.
 </footer>
 
 <script src="films.js"></script>
@@ -132,13 +132,13 @@ function render(keepTime) {
   const s = m[state.src];
 
   document.getElementById('dl').hidden = !!s.platform;
+  document.getElementById('open').hidden=!!s.platform;
   if (s.platform) {
     const link=platformUrl(s);
     document.getElementById('mode').hidden=true;
-    document.getElementById('open').hidden=true;
     document.getElementById('subs').disabled=true;
-    document.getElementById('subs').innerHTML='<option>Englisch im Bild</option>';
-    document.getElementById('player').innerHTML=`<div class="external"><p>${esc(episodeName(selected))}</p>
+    document.getElementById('subs').innerHTML=s.lang==='sub' ? '<option>Englisch im Bild</option>' : '<option>Keine bestätigt</option>';
+    document.getElementById('player').innerHTML=`<div class="external"><p>${esc(selected ? episodeName(selected) : entry.title)}</p>
       <a class="btn primary" target="_blank" rel="noopener" href="${esc(link)}">Auf ${esc(s.platform)} abspielen ↗</a></div>`;
     document.getElementById('info').textContent=s.note+' · externer Videoplayer';
     updateUrl();
