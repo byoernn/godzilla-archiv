@@ -221,3 +221,10 @@ body:has(.network) .toolbar{position:static}
 .allsrc .where{font-weight:600}
 .allsrc .note{color:var(--muted);flex-basis:100%}
 .srcinfo{margin-bottom:16px}
+
+/* Gesehen */
+.b.seen{color:#0b0d0c;background:var(--accent);text-transform:none}
+.film.seen h2,.film.seen .th{opacity:.6}
+.episode.seen span,.station.seen strong{opacity:.75}
+.seen-toggle{margin:4px 0 12px;min-height:44px}
+.seen-toggle[aria-pressed="true"]{background:var(--accent);color:#0b0d0c;border-color:var(--accent)}

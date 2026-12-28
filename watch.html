@@ -13,6 +13,7 @@
   <a class="back" href="index.html">← Zum Archiv</a>
   <h1 class="wtitle" id="title">…</h1>
   <div class="wmeta" id="meta"></div>
+  <button class="btn seen-toggle" id="seen" type="button" aria-pressed="false">Als gesehen markieren</button>
 
   <div class="route" id="route"></div>
   <div class="kaiju-links" id="cast"></div>
@@ -259,6 +260,14 @@ function updateUrl() {
   history.replaceState(null, '', '?' + p.toString());
 }
 document.getElementById('youtube').href = youtubeLink(film);
+const seenBtn = document.getElementById('seen');
+function showSeen() {
+  const on = isSeen(film);
+  seenBtn.setAttribute('aria-pressed', on);
+  seenBtn.textContent = on ? '✓ Gesehen' : (selected ? 'Folge als gesehen markieren' : 'Als gesehen markieren');
+}
+seenBtn.onclick = () => { setSeen(film, !isSeen(film)); showSeen(); };
+showSeen();
 if (entry.pluto) { const pl = document.getElementById('pluto'); pl.href = entry.pluto; pl.hidden = false; }
 if (film.sources.length) render();
 else {
