@@ -14,7 +14,7 @@ function station(f,p) {
   const intro = independent || order.length===1;
   const label = optional ? 'US-Umschnitt' : intro ? 'Einzeln' : idx===0 ? 'Einstieg' : (idx+1)+' / '+order.length;
   const href=playbackLink(f,p);
-  const source = !f.sources.length ? 'UT offen' : f.sources.every(s=>s.external) ? (f.sources[0].platform ? f.sources[0].platform+' ↗' : 'MKV') : '';
+  const source = !f.sources.length ? 'UT offen' : f.sources.every(s=>s.external) ? (f.sources[0].platform ? f.sources[0].platform+' ↗' : 'MKV') : needsSubtitles(f) ? 'UT offen' : '';
   const context = {
     'amoeba':'Kamoebas · später in Tokyo S.O.S.',
     'return-of-godzilla-1984':'Weiter ab Godzilla (1954)',

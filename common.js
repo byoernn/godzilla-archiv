@@ -12,7 +12,7 @@ const PICS = {
   color: { label: 'Colorized' },
   bw:    { label: 'Schwarz-Weiß' },
 };
-const LANG_ORDER = ['sub', 'de', 'dub', 'en', 'ja', 'silent'];
+const LANG_ORDER = ['sub', 'en', 'dub', 'de', 'ja', 'silent'];
 const PIC_ORDER = ['orig', 'color', 'bw'];
 
 function encPath(p) { return p.split('/').map(encodeURIComponent).join('/'); }

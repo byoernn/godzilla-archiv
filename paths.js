@@ -35,13 +35,14 @@ const paths = [
 ];
 
 paths.push(
-  ['Vorläufer','Frühe Monsterfilme, einzeln wählbar.',['lost-world','joe','beast','them'],true],
+  ['Vorläufer','Frühe Monsterfilme, einzeln wählbar.',['lost-world','joe','beast','them','beneath','twenty'],true],
   ['Kong · Original','Der zweite Film folgt auf die Expedition von 1933.',['kong33','son-kong']],
   ['Kong · 1976','Neuverfilmung und Fortsetzung.',['kong76','kong86']],
   ['Kong · 2005','Eigenständige Neuverfilmung.',['kong05']],
+  ['Kong · Zeichentrick','Die Serie von 2000 und ihre zwei Filme. The Mighty Kong ist ein eigenes Musical.',['mighty-kong','kong-tas','kong-atlantis','kong-jungle']],
   ['Daimajin','Drei unabhängige Geschichten von 1966.',['daimajin','return-majin','wrath-majin'],true],
   ['International','Unabhängige Filme aus verschiedenen Ländern.',features.filter(x=>x[3]==='International').map(x=>x[0]),true],
-  ['Ultra','Ultra Q und Ultraman sind die Anfänge. Beide neueren Filme sind eigene Einstiege.',['ultra-q','ultraman','shin-ultra','rising'],true],
+  ['Ultra','Ultra Q und Ultraman sind die Anfänge. Beide neueren Filme sind eigene Einstiege.',['ultra-q','ultraman','ultraseven','shin-ultra','rising'],true],
   ['Pacific Rim','Die Serie erzählt eine eigene Geschichte nach den Filmen.',['rim','uprising','black']],
   ['Fest Godzilla','Kurzfilme der ersten Festivalreihe.',['fest1','fest2','fest3','fest4','fest5']],
   ['Gigan Rex','Zwei CGI-Kurzfilme.',['rex','mega23']],
@@ -51,7 +52,7 @@ paths.push(
   ['Gamera Rebirth','Eigenständige Anime-Serie.',['g-rebirth']],
   ['MonsterVerse · Serien','Ergänzungen zu Kong: Skull Island und Godzilla (2014).',['monarch','skull-tv'],true]
 );
-paths.find(p=>p[0]==='Tōhō · Einzelgeschichten')[2].push('treasures','amoeba','daigoro','orochi');
+paths.find(p=>p[0]==='Tōhō · Einzelgeschichten')[2].push('treasures','amoeba','daigoro','orochi','halfhuman','hman','battle-space','latitude');
 
 const monsters = {
  'godzilla-raids-again-1955':'Anguirus',
@@ -102,7 +103,16 @@ const aliases = {
  'rodan':'Die fliegenden Monster von Osaka',
  'varan':'Varan the Unbelievable', 'baragon':'Frankenstein Conquers the World',
  'gargantuas':'Frankenstein – Zweikampf der Giganten', 'barugon':'Dragon Wars',
- 'atragon':'U 2000', 'mothra':'Mothra bedroht die Welt'
+ 'atragon':'U 2000', 'mothra':'Mothra bedroht die Welt',
+ 'hman':'Das Grauen schleicht durch Tokio', 'battle-space':'Krieg im Weltenraum Uchu Daisenso',
+ 'latitude':'U 4000 Panik unter dem Ozean', 'xspace':'Guilala Guila Frankensteins Teufelsei',
+ 'halfhuman':'Jujin Yuki Otoko', 'bigman':'Dai Nipponjin', 'ultraseven':'Ultra Seven',
+ 'invasion-astro-monster-1965':'Befehl aus dem Dunkel', 'ebirah-1966':'Frankenstein und die Ungeheuer aus dem Meer',
+ 'destroy-all-monsters-1968':'Frankenstein und die Monster aus dem All',
+ 'godzilla-vs-hedorah-1971':'Frankensteins Kampf gegen die Teufelsmonster',
+ 'son-of-godzilla-1967':'Frankensteins Monster jagen Godzillas Sohn', 'godzilla-vs-gigan-1972':'Frankensteins Höllenbrut',
+ 'mothra-vs-godzilla-1964':'Godzilla und die Urweltraupen', 'godzilla-vs-mechagodzilla-1974':'King Kong gegen Godzilla',
+ 'king-kong-vs-godzilla-1962':'Die Rückkehr des King Kong', 'terror-of-mechagodzilla-1975':'Die Brut des Teufels'
 };
 const alternatives = new Set(['godzilla-kotm-1956','godzilla-1985']);
 for (const f of window.FILMS) {

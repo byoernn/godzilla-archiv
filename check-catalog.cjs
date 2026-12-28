@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const context=vm.createContext({window:{},URLSearchParams});
-for(const file of ['films.js','extra.js','program.js','streams.js','library.js','paths.js','common.js']){
+for(const file of ['films.js','extra.js','program.js','streams.js','quellen.js','library.js','paths.js','common.js']){
   vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file});
 }
 const films=context.window.FILMS;
@@ -28,9 +28,8 @@ for(const f of films){
     used.add(key);
     if(f.episodes) assert.equal(entry.ep,i+1);
     assert(entry.title && !entry.title.includes('undefined'),key);
-    if((f.episodes || f.title_ja===f.kind) && entry.sources.length){
-      assert(['sub','silent'].includes(entry.sources[0].lang),key);
-    }
+    // Gibt es Originalton mit UT, steht er an erster Stelle.
+    if(entry.sources.some(s=>s.lang==='sub')) assert.equal(entry.sources[0].lang,'sub',key);
     for(const s of entry.sources){
       if(s.platform){assert.match(context.platformUrl(s),/^https:\/\//);continue;}
       assert(s.item && s.stream && s.file,key);

@@ -30,9 +30,10 @@ function matches(f) {
 }
 function badges(f) {
   const {langs,pics} = availability(f);
-  const items = [['sub','O-Ton + UT'],['de','DE'],['en','EN'],['dub','DUB'],['ja','JP'],['silent','Zwischentitel']];
+  const items = [['sub','O-Ton + UT'],['en','EN'],['dub','DUB'],['de','DE'],['ja','JP'],['silent','Zwischentitel']];
   if (!f.sources.length) return '<span class="b pending">O-Ton + UT offen</span>';
   const labels = items.filter(([key])=>langs.has(key));
+  if (needsSubtitles(f)) labels.unshift(['pending','O-Ton + UT offen']);
   if (pics.has('color')) labels.push(['color','Colorized']);
   if (pics.has('bw')) labels.push(['bw','S/W']);
   for (const name of new Set(f.sources.map(s=>s.platform).filter(Boolean))) labels.push(['platform',name+' ↗']);
