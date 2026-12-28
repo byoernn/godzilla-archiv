@@ -33,6 +33,12 @@ Für die Ergänzungen wurden 129 MP4-Quellen auf archive.org und fünf Bilibili-
 
 Diese Regel gilt seit dem Abschnitt „Fassungen und neue Titel“ nicht mehr. Die neue Regel steht dort.
 
+## Eigene Untertitel für The Host am 28.12.2026
+
+- The Host (2006) hat jetzt eigene englische und deutsche Untertitel (451 Einträge). Grundlage ist eine Whisper-Mitschrift des koreanischen Tons, übersetzt von Claude (KI).
+- Die Werkzeuge in `tools/untertitel/` nehmen die Sprache jetzt als Argument (`ja` als Standard, `ko` für Koreanisch). Die Übersetzung steht in `host_text.py`.
+- Englische Dialoge im Film (US-Ärzte) stehen ebenfalls in beiden Untertiteln.
+
 ## Neue Quellen für offene Filme am 28.12.2026
 
 - Neu mit Quelle: The Host (koreanisch, ohne UT), Pacific Rim (englisches Original), Fest Godzilla II: Tokyo Vanishing (mit eigenen englischen und deutschen UT), Monarch: Legacy of Monsters S1 Folgen 1–3 und 7–10 (MKV mit englischem Ton und englischen UT).

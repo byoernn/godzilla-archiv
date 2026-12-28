@@ -26,8 +26,10 @@ def wrap(t, w=42):
         d = abs(len(a) - len(b))
         if best is None or d < best[0]: best = (d, a + '\n' + b)
     return best[1]
-note = {'en': 'NOTE Machine transcription (Whisper) of the Japanese audio, translated by Claude (AI). Errors are possible.',
-        'de': 'NOTE Maschinelle Mitschrift (Whisper) des japanischen Tons, übersetzt von Claude (KI). Fehler sind möglich.'}
+# Sprache des Tons als 6. Argument: ja (Standard) oder ko.
+ton = {'ja': ('Japanese', 'japanischen'), 'ko': ('Korean', 'koreanischen')}[sys.argv[6] if len(sys.argv) > 6 else 'ja']
+note = {'en': f'NOTE Machine transcription (Whisper) of the {ton[0]} audio, translated by Claude (AI). Errors are possible.',
+        'de': f'NOTE Maschinelle Mitschrift (Whisper) des {ton[1]} Tons, übersetzt von Claude (KI). Fehler sind möglich.'}
 for lang, col, out in (('en', 2, sys.argv[3]), ('de', 3, sys.argv[4])):
     with open(out, 'w') as f:
         f.write('WEBVTT\n\n' + note[lang] + '\n\n')

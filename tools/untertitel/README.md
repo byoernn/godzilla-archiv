@@ -21,3 +21,7 @@ Mit diesen Werkzeugen entstehen Untertitel für Filme, die es nur mit japanische
 - Die Untertitel sind eine Maschinen-Mitschrift mit KI-Übersetzung. Die VTT-Dateien sagen das in einer NOTE-Zeile.
 - Prüfe vorher mit einer Hörprobe, ob die Datei wirklich japanischen Ton hat. Die archive.org-Datei von Gamera vs. Jiger hatte trotz Titel den englischen Ton.
 - Rechenzeit ohne Grafikkarte: etwa 12 Minuten für 110 Minuten Film.
+
+## Andere Sprachen
+
+`erkennen.py`, `zeiten.py` und `vtt.py` nehmen die Sprache des Tons als letztes Argument, zum Beispiel `ko` für Koreanisch. Ohne Angabe gilt `ja`.
