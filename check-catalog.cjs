@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const context=vm.createContext({window:{},URLSearchParams});
-for(const file of ['films.js','extra.js','program.js','streams.js','quellen.js','library.js','paths.js','common.js']){
+for(const file of ['films.js','extra.js','program.js','streams.js','quellen.js','library.js','plattformen.js','paths.js','common.js']){
   vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file});
 }
 const films=context.window.FILMS;

@@ -17,10 +17,32 @@ const bili = {
   'g-rebirth-3':'4788442330961408', 'g-rebirth-5':'4788442446829056',
   'g-rebirth-6':'4788442499783168'
 };
-function platformUrl(s) {
-  const base = {BitChute:'https://www.bitchute.com/video/', Dailymotion:'https://www.dailymotion.com/video/'}[s.platform]
-    || 'https://www.bilibili.tv/en/video/';
-  return base+s.videoId;
+// Jede Plattform hat eine Seiten-Adresse und, wenn sie das Einbetten erlaubt, eine Player-Adresse.
+const enc = encodeURIComponent;
+const PLATFORMS = {
+  Bilibili:{page:id=>'https://www.bilibili.tv/en/video/'+id},
+  BitChute:{page:id=>'https://www.bitchute.com/video/'+id},
+  Dailymotion:{page:id=>'https://www.dailymotion.com/video/'+id, embed:id=>'https://www.dailymotion.com/embed/video/'+id},
+  Odysee:{page:id=>{const [n,c]=id.split(':');return 'https://odysee.com/'+enc(n)+':'+c;},
+    embed:id=>{const [n,c]=id.split(':');return 'https://odysee.com/$/embed/'+enc(n)+'/'+c;}},
+  PeerTube:{page:url=>url.replace('/videos/embed/','/w/'), embed:url=>url}
+};
+function platformUrl(s) { return PLATFORMS[s.platform].page(s.videoId); }
+function platformEmbed(s) { return PLATFORMS[s.platform].embed(s.videoId); }
+// Qualität nach der Bildgröße. Breitbild zählt nach der Breite, 1920x800 ist also 1080p.
+function qualityLabel(s) {
+  const w=s.width||0, h=s.height||0;
+  if (!w) return '';
+  if (w>=3000||h>=1600) return '4K';
+  if (w>=1800||h>=1000) return '1080p';
+  if (w>=1200||h>=700) return '720p';
+  if (w>=700||h>=470) return '480p';
+  if (h>=340) return '360p';
+  return '240p';
+}
+function bestQuality(f) {
+  const order=['240p','360p','480p','720p','1080p','4K'];
+  return f.sources.map(qualityLabel).filter(Boolean).sort((a,b)=>order.indexOf(b)-order.indexOf(a))[0] || '';
 }
 // Untertiteldateien liegen im Ordner subs, weil archive.org .srt ohne CORS ausliefert.
 const subtitleFiles = {SPACEAMOEBAJapEngSub:'amoeba', gfest5:'fest5', 'gappa-the-triphibian-monsters-1967':'gappa'};
@@ -63,11 +85,13 @@ function addBitChute(id,videoId,pic='orig',lang='sub',note='Japanisch · englisc
 addBitChute('shin-ultra','xVXXEp1WqlDo');
 addBitChute('godzilla-1954','VdiqTDOjYbRN','color');
 addBitChute('gamera','t8BK8JRC5CNQ','orig','dub','Gammera the Invincible · englischer US-Umschnitt');
-// Dailymotion erlaubt das Einbetten. Der Player läuft deshalb direkt auf der Seite.
-function addDailymotion(id,videoId,lang,pic,note) {
-  window.FILMS.find(f=>f.id===id).sources.push({platform:'Dailymotion',videoId,external:true,embed:true,lang,pic,tracks:[],note:'Dailymotion · '+note});
+// Plattformen mit Einbettung laufen direkt auf der Seite. Die Einträge stehen in plattformen.js.
+function addPlatform(id,platform,videoId,lang,pic,note,width,height) {
+  const film=window.FILMS.find(f=>f.id===id);
+  if (!film) throw new Error('Unbekannter Eintrag '+id);
+  film.sources.push({platform,videoId,external:true,embed:!!PLATFORMS[platform].embed,lang,pic,tracks:[],
+    width,height,note:platform+(note?' · '+note:'')});
 }
-addDailymotion('jiger','x9769v4','ja','orig','Japanische Fassung · Untertitel ungeprüft');
 function episodeName(ep) { return ep.code+' · '+ep.title; }
 function formatMatches(f,filters) {
   const sources=f.sources.filter(s=>(!filters.has('play') || !s.external) && (!filters.has('color') || s.pic==='color'));

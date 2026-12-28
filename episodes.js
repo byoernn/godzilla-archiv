@@ -31,7 +31,8 @@ function seriesCard(f,p,map=false) {
       const flags=ep.sources.length ? langTags(ep) : ['Quelle offen'];
       if (ep.sources.length && needsSubtitles(ep)) flags.unshift('UT offen');
       if (ep.sources.some(s=>s.pic==='color')) flags.push('Colorized');
-      if (ep.sources[0]?.platform) flags.push(ep.sources[0].platform+' ↗');
+      if (bestQuality(ep)) flags.push(bestQuality(ep));
+      if (ep.sources[0]?.platform) flags.push(ep.sources[0].platform+(PLATFORMS[ep.sources[0].platform].embed?'':' ↗'));
       return `<a id="episode-${f.id}-${ep.ep}" class="episode" href="${esc(playbackLink(ep,p))}">
         <b>${ep.code}</b><span>${esc(ep.title)}</span>
         ${guest?'<strong>'+esc(guest)+'</strong>':''}
