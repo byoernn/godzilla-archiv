@@ -33,6 +33,17 @@ Für die Ergänzungen wurden 129 MP4-Quellen auf archive.org und fünf Bilibili-
 
 Diese Regel gilt seit dem Abschnitt „Fassungen und neue Titel“ nicht mehr. Die neue Regel steht dort.
 
+## Weitere Plattformen und Bildqualität am 28.12.2026
+
+- Odysee und PeerTube sind als neue Plattformen eingebunden. Beide laufen wie Dailymotion eingebettet auf der Seite. Gesucht wurde über die öffentlichen Suchschnittstellen (Odysee Lighthouse, PeerTube Sepia Search) und die Dailymotion-API, für alle 118 Filme und Kurzfilme.
+- 39 neue Plattform-Quellen für 33 Einträge, jede von Hand geprüft: Titel, Laufzeit und Kanal passen zum Film. Reaktionsvideos, Fan-Schnitte, Podcasts und fremde Synchronfassungen sind aussortiert. Alle Einträge stehen in `plattformen.js`.
+- Originalton mit englischen Untertiteln laut Titel: Godzilla vs. Biollante, Shin Godzilla und Godzilla vs. Megalon (Odysee), Gappa (Dailymotion).
+- The Beast from 20,000 Fathoms hat jetzt eine Quelle: die deutsche Fassung „Panik in New York“ auf Odysee. Das englische Original fehlt weiter, deshalb steht der Film auf „UT offen“.
+- Alle Quellen: Die Anschauen-Seite listet unter dem Player jede Quelle eines Films mit Tags, Qualität und Plattform. Ein Tipp wechselt die Quelle, ↗ öffnet die Seite der Plattform. Fällt ein Link aus, steht die nächste Quelle direkt darunter.
+- Bildqualität: Jede Quelle zeigt 240p bis 4K. Die Angabe kommt aus der Bildgröße laut Plattform: archive.org-Metadaten (Breite und Höhe der Datei), Dailymotion-API und Odysee-Claim. Breitbild zählt nach der Breite, 1920×800 gilt also als 1080p. Für PeerTube-Instanzen ist die Größe noch unbekannt. Liste und Folgen zeigen die beste vorhandene Qualität. Stand: 157 Quellen in 1080p, 98 in 720p, 276 in 480p, 93 darunter, 5 in 4K, 12 ohne Angabe.
+- Acht archive.org-Items sind inzwischen gesperrt und wurden entfernt. Betroffen waren Fassungen von Invasion of Astro-Monster, Destroy All Monsters, Godzilla vs. King Ghidorah und Godzilla vs. Mothra (1992). Für alle vier Filme bleiben andere Quellen.
+- Geprüft im mobilen Browsertest ohne Skriptfehler. Die Videos selbst ließen sich in der Testumgebung nicht starten, weil die Videoserver dort gesperrt sind. Die Sprache der Plattform-Videos stammt aus Titel und Beschreibung, nicht aus dem Ton.
+
 ## Fassungen und neue Titel am 28.12.2026
 
 Regel: Ein fremdsprachiger Film braucht als Mindestanforderung den Originalton mit englischen oder deutschen Untertiteln. Englische Originale und Stummfilme erfüllen die Regel ohne Untertitel. Synchronfassungen (DUB, Deutsch) und Fassungen ohne Untertitel stehen als zusätzliche Wahl bereit. Fehlt der Originalton mit Untertiteln, zeigen Liste und Karte „UT offen“. Die Rangfolge ist: Originalton mit Untertiteln, englisches Original, EN-DUB, DE-DUB, Originalton ohne Untertitel.
@@ -61,6 +72,7 @@ Für Gamera vs. Viras, Gamera vs. Jiger, Gamera: Super Monster und Kong: Skull I
 
 - `program.js` enthält Filme, Kurzfilme, Serien und Episodentitel. Die Folgenlisten orientieren sich an den Serienartikeln der englischen Wikipedia und den Uploadangaben des Internet Archive.
 - `quellen.js` ergänzt weitere archive.org-Fassungen, auch für ältere Einträge.
+- `plattformen.js` enthält die Bildgrößen der archive.org-Dateien und die Quellen auf Dailymotion, Odysee und PeerTube.
 - `streams.js` ordnet Filme und einzelne Folgen den Dateien im Internet Archive zu.
 - `library.js` verbindet Katalog, Kaiju, externe Player und Quellen. `episodes.js` erzeugt die aufklappbaren Listen.
 - `watch.html?film=zone&ep=4` öffnet die vierte Folge. Die Nummer zählt staffelübergreifend.
@@ -76,7 +88,7 @@ Lokal mit `python -m http.server` starten. `node check-catalog.cjs` prüft Zuord
 - `films.js`: Filmdaten mit den archive.org-Quellen (Item, Datei, Fassung)
 - `subs/`: Untertitel (WebVTT), umgewandelt aus den SRT-Dateien der archive.org-Items. Sie liegen hier, weil archive.org keine CORS-Header für Untertitel sendet.
 
-Diese Seite hostet keine Videos, sie verweist auf das Internet Archive, Dailymotion, Bilibili und BitChute.
+Diese Seite hostet keine Videos, sie verweist auf das Internet Archive, Dailymotion, Odysee, PeerTube, Bilibili und BitChute.
 
 ## Lizenz
 

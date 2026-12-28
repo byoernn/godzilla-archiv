@@ -35,7 +35,10 @@ function badges(f) {
   if (needsSubtitles(f)) labels.unshift(['pending','UT offen']);
   if (pics.has('color')) labels.push(['color','Colorized']);
   if (pics.has('bw')) labels.push(['bw','S/W']);
-  for (const name of new Set(f.sources.map(s=>s.platform).filter(Boolean))) labels.push(['platform',name+' ↗']);
+  const best = bestQuality(f);
+  if (best) labels.push(['q',best]);
+  for (const name of new Set(f.sources.map(s=>s.platform).filter(Boolean)))
+    labels.push(['platform',name+(PLATFORMS[name].embed?'':' ↗')]);
   if (f.sources.some(s=>s.external && !s.platform)) labels.push(['pending','MKV extern']);
   return labels.map(([key,label])=>`<span class="b ${key}">${label}</span>`).join('');
 }
@@ -69,7 +72,7 @@ function render() {
   $('count').textContent = found.length+' von '+films.length+' Einträgen';
   $('guide').textContent = view === 'tree'
     ? 'Serien aufklappen, um Folgen zu wählen. Linien zeigen die Reihenfolge, gestrichelte Verbindungen sind optional.'
-    : 'Nach Ersterscheinung · JP, EN … = Originalton · EN-SUB = englische Untertitel · EN-DUB, DE-DUB = Synchronfassung · UT offen = Originalton mit Untertiteln fehlt · ↗ = externer Webplayer · MKV = externer Player';
+    : 'Nach Ersterscheinung · JP, EN … = Originalton · EN-SUB = englische Untertitel · EN-DUB, DE-DUB = Synchronfassung · UT offen = Originalton mit Untertiteln fehlt · 720p = beste Bildqualität · ↗ = externer Webplayer · MKV = externer Player';
   let html = '';
   if (view === 'tree') {
     html = found.length ? lineMap(found,p) : '';
