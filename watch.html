@@ -10,12 +10,14 @@
 </head>
 <body>
 <main class="wrap">
-  <a class="back" href="index.html">← Alle Filme</a>
+  <a class="back" href="index.html">← Zum Archiv</a>
   <h1 class="wtitle" id="title">…</h1>
   <div class="wmeta" id="meta"></div>
 
   <div class="route" id="route"></div>
   <div class="kaiju-links" id="cast"></div>
+  <div id="episode-controls" hidden><label for="choose-episode">Folge wählen</label>
+    <select id="choose-episode"></select></div>
   <div class="controls">
     <div class="ctrl"><label>Bild</label><div class="seg" id="pic"></div></div>
     <div class="ctrl"><label>Sprache</label><div class="seg" id="lang"></div></div>
@@ -36,41 +38,60 @@
   <div class="srcinfo" id="info"></div>
 </main>
 <footer class="wrap">
-  Videos werden direkt vom <a href="https://archive.org">Internet Archive</a> gestreamt. Wenn ein Video nicht startet, probiere den archive.org-Player oder eine andere Quelle.
+  Bilibili und BitChute öffnen sich in einem neuen Tab. Weitere Videos kommen vom <a href="https://archive.org">Internet Archive</a>. Wenn ein Video nicht startet, probiere den archive.org-Player oder eine andere Quelle.
 </footer>
 
 <script src="films.js"></script>
 <script src="extra.js"></script>
+<script src="program.js"></script>
+<script src="streams.js"></script>
+<script src="library.js"></script>
 <script src="paths.js"></script>
 <script src="common.js"></script>
 <script>
 const params = new URLSearchParams(location.search);
 const films = sortedFilms();
 const idx = Math.max(0, films.findIndex(f => f.id === params.get('film')));
-const film = films[idx];
+const entry = films[idx];
+const selected = entry.episodes?.find(ep=>ep.ep===Number(params.get('ep'))) || entry.episodes?.[0];
+const film = selected || entry;
+if (selected) {
+  document.getElementById('episode-controls').hidden=false;
+  const picker=document.getElementById('choose-episode');
+  for(const ep of entry.episodes) {
+    picker.add(new Option(episodeName(ep)+(ep.sources.length?'':' · UT offen'),ep.ep,false,ep===selected));
+  }
+  picker.onchange=()=>location.assign(watchLink(entry.episodes[picker.selectedIndex],params));
+}
 let state = { pic: params.get('pic'), lang: params.get('lang'), src: +(params.get('src') || 0), sub: params.get('sub'), embed: false };
 
-document.title = film.title + ' (' + film.year + ') – Kaiju Archiv';
-document.getElementById('title').textContent = film.title;
-document.getElementById('meta').textContent = film.year + ' · ' + film.title_ja + ' · ' + film.era;
+document.title = entry.title + (selected ? ' · '+episodeName(selected) : '') + ' (' + entry.year + ') – Kaiju Archiv';
+document.getElementById('title').textContent = selected ? entry.title+' · '+episodeName(selected) : entry.title;
+document.getElementById('meta').textContent = entry.year + ' · ' + entry.title_ja + ' · ' + entry.era;
 document.querySelector('.back').href = 'index.html?' + catalogParams(params) +
-  (params.get('view')==='tree' ? '#stop-'+film.id : '');
-document.getElementById('cast').innerHTML = film.cast.map(name =>
+  (selected ? '#episode-'+entry.id+'-'+selected.ep : params.get('view')==='tree' ? '#stop-'+film.id : '');
+document.getElementById('cast').innerHTML = (selected && !episodeCast[entry.id] ? 'Kaiju der Serie · ' : '') + film.cast.map(name =>
   `<a href="index.html?view=all&amp;kaiju=${encodeURIComponent(name)}">${esc(name)}</a>`).join('');
-const route = routeFor(film);
+const route = entry.episodes || routeFor(entry);
 const ordered = route.filter(f => !alternatives.has(f.id));
-const pos = ordered.findIndex(f => f.id === film.id);
-const [group, guide,, independent] = paths[film.path] || [film.line,''];
+const pos = selected ? selected.ep-1 : ordered.findIndex(f => f.id === film.id);
+const [group, guide,, independent] = paths[entry.path] || [entry.line,''];
 document.getElementById('route').innerHTML =
-  `<b>${esc(group)} · ${pos<0?'US-Umschnitt':independent?'Einzeln':(pos+1)+' / '+ordered.length}</b> · ${esc(guide)} <a href="index.html?view=tree#stop-${film.id}">Im Linienplan</a>`;
-const sequence = params.get('view') === 'tree' || params.get('line') === 'MonsterVerse' ? (independent ? [film] : pos<0 ? route : ordered) :
+  `<b>${esc(group)} · ${pos<0?'US-Umschnitt':!selected && independent?'Einzeln':(pos+1)+' / '+ordered.length}</b> · ${esc(guide)} <a href="index.html?view=tree#${selected?'episode-'+entry.id+'-'+selected.ep:'stop-'+film.id}">Im Linienplan</a>`;
+const sequence = selected ? route : params.get('view') === 'tree' || params.get('line') === 'MonsterVerse' ? (independent ? [film] : pos<0 ? route : ordered) :
   params.get('view') === 'all' && !params.get('line') ? films : films.filter(f => f.line === film.line);
-const at = sequence.findIndex(f => f.id === film.id);
-const prev = sequence[at - 1], next = sequence[at + 1];
+const navigation = !selected && (!params.get('view') || params.get('view')==='main') && !params.get('kind')
+  ? sequence.filter(f=>f.kind==='Film') : sequence;
+const at = selected ? pos : navigation.findIndex(f => f.id === film.id);
+const prev = navigation[at - 1], next = navigation[at + 1];
 const pEl = document.getElementById('prev'), nEl = document.getElementById('next');
 if (prev) { pEl.href = watchLink(prev, params); pEl.title = prev.title; } else pEl.style.visibility = 'hidden';
 if (next) { nEl.href = watchLink(next, params); nEl.title = next.title; } else nEl.style.visibility = 'hidden';
 
+if (selected) {
+  pEl.textContent='← Vorige Folge';
+  nEl.textContent='Nächste Folge →';
+}
 const pics = PIC_ORDER.filter(p => film.sources.some(s => s.pic === p));
 const langsAll = LANG_ORDER.filter(l => film.sources.some(s => s.lang === l));
 if (!pics.includes(state.pic)) state.pic = pics[0];
@@ -80,7 +101,7 @@ function fixLang() {
   const ok = LANG_ORDER.filter(l => film.sources.some(s => s.pic === state.pic && s.lang === l));
   if (!ok.includes(state.lang)) state.lang = ok[0];
   const m = matching();
-  if (!(state.src >= 0 && state.src < m.length)) state.src = 0;
+  if (!(Number.isInteger(state.src) && state.src >= 0 && state.src < m.length)) state.src = 0;
 }
 
 function seg(el, keys, labels, current, enabled, onPick) {
@@ -110,6 +131,20 @@ function render(keepTime) {
   srcSel.onchange = () => { state.src = +srcSel.value; state.sub = null; render(); };
   const s = m[state.src];
 
+  document.getElementById('dl').hidden = !!s.platform;
+  document.getElementById('open').hidden=!!s.platform;
+  if (s.platform) {
+    const link=platformUrl(s);
+    document.getElementById('mode').hidden=true;
+    document.getElementById('subs').disabled=true;
+    document.getElementById('subs').innerHTML=s.lang==='sub' ? '<option>Englisch im Bild</option>' : '<option>Keine bestätigt</option>';
+    document.getElementById('player').innerHTML=`<div class="external"><p>${esc(selected ? episodeName(selected) : entry.title)}</p>
+      <a class="btn primary" target="_blank" rel="noopener" href="${esc(link)}">Auf ${esc(s.platform)} abspielen ↗</a></div>`;
+    document.getElementById('info').textContent=s.note+' · externer Videoplayer';
+    updateUrl();
+    return;
+  }
+  document.getElementById('open').textContent='Auf archive.org öffnen ↗';
   // Untertitel
   const subSel = document.getElementById('subs');
   const tl = { eng: 'Englisch', jpn: 'Japanisch', cc: 'Englisch (CC)' };
@@ -119,7 +154,7 @@ function render(keepTime) {
   subSel.innerHTML = '<option value="off">Aus</option>' + s.tracks.map(t => `<option value="${t.lang}" ${t.lang === state.sub ? 'selected' : ''}>${tl[t.lang] || t.lang}</option>`).join('');
   if (state.sub === 'off') subSel.value = 'off';
   subSel.disabled = !s.tracks.length || state.embed;
-  if (!s.tracks.length) subSel.innerHTML = `<option>${state.lang === 'sub' ? 'Im Bild eingebrannt' : 'Keine separaten'}</option>`;
+  if (!s.tracks.length) subSel.innerHTML = `<option>${state.lang === 'silent' ? 'Englische Zwischentitel' : state.lang === 'sub' ? 'Im Bild eingebrannt' : 'Keine separaten'}</option>`;
   subSel.onchange = () => { state.sub = subSel.value; applySubs(); updateUrl(); };
 
   // Player
@@ -138,7 +173,7 @@ function render(keepTime) {
     const v = document.createElement('video');
     v.controls = true; v.preload = 'metadata'; v.playsInline = true;
     if (poster) v.poster = poster;
-    v.src = streamUrl;
+    v.src = streamUrl + (s.item==='gfest5' ? '#t=429' : '');
     s.tracks.forEach(tr => {
       const el = document.createElement('track');
       el.kind = 'subtitles'; el.src = tr.src; el.srclang = tr.lang === 'jpn' ? 'ja' : 'en';
@@ -182,6 +217,7 @@ function applySubs() {
 function updateUrl() {
   const p = new URLSearchParams({ film: film.id, pic: state.pic, lang: state.lang });
   for (const [k,v] of catalogParams(params)) p.set(k,v);
+  if (selected) p.set('ep',String(selected.ep));
   if (state.sub) p.set('sub',state.sub);
   if (state.src) p.set('src', state.src);
   history.replaceState(null, '', '?' + p.toString());
@@ -189,7 +225,7 @@ function updateUrl() {
 if (film.sources.length) render();
 else {
   for (const el of document.querySelectorAll('.controls,#mode,#open,#dl')) el.hidden = true;
-  document.getElementById('player').innerHTML = '<div class="external"><strong>Original mit Untertiteln noch offen</strong><p>Eine direkt abspielbare Fassung mit Originalton und Untertiteln ist bisher nicht bestätigt. Der Film bleibt zur Orientierung im Archiv.</p></div>';
+  document.getElementById('player').innerHTML = '<div class="external"><strong>Original mit Untertiteln noch offen</strong><p>Eine direkt abspielbare Fassung mit Originalton und Untertiteln ist bisher nicht bestätigt. Der Eintrag bleibt zur Orientierung im Archiv.</p></div>';
 }
 </script>
 </body>
