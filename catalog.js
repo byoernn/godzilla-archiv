@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const lines = ['Alle Reihen','Godzilla','Mothra','Tōhō','Gamera','MonsterVerse'];
+const lines = ['Alle Reihen','Godzilla','Mothra','Tōhō','Gamera','King Kong','MonsterVerse','Ultra','Daimajin','Pacific Rim','Historisch','International'];
 const films = sortedFilms();
 const params = new URLSearchParams(location.search);
 let selectedPath = paths.some((_,i)=>String(i)===params.get('path')) ? params.get('path') : '';
@@ -9,6 +9,7 @@ for (const name of names) $('kaiju').add(new Option(name,name));
 for (const line of lines) $('line').add(new Option(line,line));
 $('q').value = params.get('q') || '';
 $('kaiju').value = names.includes(params.get('kaiju')) ? params.get('kaiju') : '';
+$('kind').value = ['Serie','Film','Kurzfilm'].includes(params.get('kind')) ? params.get('kind') : '';
 let view = ['all','tree'].includes(params.get('view')) ? params.get('view') : 'main';
 $('line').value = view === 'main' ? 'Godzilla' : lines.includes(params.get('line')) ? params.get('line') : lines[0];
 
@@ -17,20 +18,19 @@ function normalize(text) {
 }
 function matches(f) {
   if (view==='tree' && selectedPath && String(f.path)!==selectedPath) return false;
-  const {langs,pics} = availability(f);
-  for (const k of active) {
-    if (k === 'play' ? !f.sources.some(s=>!s.external) : k === 'color' ? !pics.has('color') : !langs.has(k)) return false;
-  }
-  if (active.has('play') && ['de','sub','dub'].some(k=>active.has(k) && !f.sources.some(s=>s.lang===k && !s.external))) return false;
+  if ($('kind').value && f.kind!==$('kind').value) return false;
+  if (view==='main' && !$('kind').value && f.kind!=='Film') return false;
+  if (!f.episodes && !formatMatches(f,active)) return false;
   if ($('line').selectedIndex && f.line !== $('line').value &&
       !($('line').value === 'MonsterVerse' && paths[f.path]?.[0] === 'MonsterVerse')) return false;
   if ($('kaiju').value && !f.cast.includes($('kaiju').value)) return false;
+  if(f.episodes) return visibleEpisodes(f).length>0;
   const text = normalize([f.title,f.title_ja,f.year,f.era,f.line,aliases[f.id],paths[f.path]?.[0],...f.cast].join(' '));
   return $('q').value.trim().split(/\s+/).every(t => text.includes(normalize(t)));
 }
 function badges(f) {
   const {langs,pics} = availability(f);
-  const items = [['sub','O-Ton + UT'],['de','DE'],['en','EN'],['dub','DUB'],['ja','JP']];
+  const items = [['sub','O-Ton + UT'],['de','DE'],['en','EN'],['dub','DUB'],['ja','JP'],['silent','Zwischentitel']];
   if (!f.sources.length) return '<span class="b pending">O-Ton + UT offen</span>';
   const labels = items.filter(([key])=>langs.has(key));
   if (pics.has('color')) labels.push(['color','Colorized']);
@@ -39,10 +39,10 @@ function badges(f) {
   return labels.map(([key,label])=>`<span class="b ${key}">${label}</span>`).join('');
 }
 function card(f,p) {
+  if(f.episodes) return '<li>'+seriesCard(f,p)+'</li>';
   const thumb = filmThumb(f);
   const title = esc(f.title);
-  const preferred = ['sub','de','dub'].find(k => active.has(k));
-  const link = watchLink(f,p) + (preferred ? '&lang='+preferred : '');
+  const link = playbackLink(f,p);
   const meta = [alternatives.has(f.id) ? 'Alternative US-Fassung' : '',paths[f.path]?.[0],f.title_ja].filter(Boolean).join(' · ');
   return `<li><a class="film" href="${esc(link)}">
     <div class="yr">${f.year}</div>
@@ -51,21 +51,24 @@ function card(f,p) {
     ${`<div class="cast">${esc(f.cast.join(' · '))}</div>`}</div>
     <div class="badges">${badges(f)}</div></a></li>`;
 }
+let firstRender=true;
 function render() {
   const p = new URLSearchParams({view});
   if (view==='tree' && selectedPath) p.set('path',selectedPath);
   if ($('line').selectedIndex) p.set('line',$('line').value);
+  if ($('kind').value) p.set('kind',$('kind').value);
   if ($('q').value) p.set('q',$('q').value);
   if ($('kaiju').value) p.set('kaiju',$('kaiju').value);
   if (active.size) p.set('filters',[...active].join(','));
-  history.replaceState(null,'','?'+p);
+  history.replaceState(null,'','?'+p+(firstRender?location.hash:''));
+  firstRender=false;
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.view===view));
   document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',active.has(b.dataset.f)));
   const found = films.filter(matches);
   $('count').textContent = found.length+' von '+films.length+' Einträgen';
   $('guide').textContent = view === 'tree'
-    ? 'Von oben nach unten nach Kinostart. Linien verbinden eine Sichtungsfolge. Gestrichelt bedeutet optionaler Hintergrund.'
-    : 'Nach Kinostart · UT = englische Untertitel · DE = deutsche Tonspur · Web = im Browser · MKV = externer Player';
+    ? 'Serien aufklappen, um Folgen zu wählen. Linien zeigen die Reihenfolge, gestrichelte Verbindungen sind optional.'
+    : 'Nach Ersterscheinung · UT = englische Untertitel · DE = deutsche Tonspur · Bilibili ↗ = externer Webplayer · MKV = externer Player';
   let html = '';
   if (view === 'tree') {
     html = found.length ? lineMap(found,p) : '';
@@ -93,6 +96,7 @@ $('right').onclick = () => changeLine(1);
 $('line').onchange = () => changeLine();
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
   view=b.dataset.view;
+  if(view==='main') $('kind').value='';
   selectedPath='';
   $('line').selectedIndex = view==='main' ? 1 : 0;
   render();
@@ -102,8 +106,8 @@ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
   active.has(key) ? active.delete(key) : active.add(key);
   render();
 });
-$('q').oninput = $('kaiju').onchange = () => {
-  if (view==='main' && ($('q').value || $('kaiju').value)) {
+$('q').oninput = $('kind').onchange = $('kaiju').onchange = () => {
+  if (view==='main' && ($('q').value || $('kaiju').value || $('kind').value)) {
     view='all';
     $('line').selectedIndex=0;
   }
@@ -112,12 +116,12 @@ $('q').oninput = $('kaiju').onchange = () => {
 $('reset').onclick = () => {
   active.clear();
   selectedPath='';
-  $('q').value = $('kaiju').value = '';
+  $('q').value = $('kaiju').value = $('kind').value = '';
   $('line').selectedIndex = view==='main' ? 1 : 0;
   render();
 };
 render();
 
-if (view==='tree' && location.hash) {
+if (location.hash) {
   requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'}));
 }

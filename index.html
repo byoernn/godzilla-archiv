@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaiju Archiv – Filmchronik und Sichtungsreihen</title>
-<meta name="description" content="Godzilla, Mothra, Gamera und weitere Kaiju nach Kinostart, Monster und Handlungsstrang entdecken.">
+<meta name="description" content="Godzilla, Mothra, Gamera und weitere Kaiju nach Erscheinungsjahr, Monster und Handlungsstrang entdecken.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦖</text></svg>">
 <link rel="stylesheet" href="style.css">
 <meta name="robots" content="noindex">
 </head>
 <body>
 <header class="site wrap">
-  <div class="brand"><h1>KAIJU <span>ARCHIV</span></h1><div class="ja">怪獣 1954 – heute</div></div>
+  <div class="brand"><h1>KAIJU <span>ARCHIV</span></h1><div class="ja">怪獣 1925 – heute</div></div>
   <p class="lead">Folge Godzilla ab 1954 oder entdecke im Linienplan, welche Geschichten du unabhängig sehen kannst.</p>
   <nav class="tabs" aria-label="Ansicht">
     <button class="chip" data-view="main">Godzilla</button>
@@ -21,14 +21,17 @@
 </header>
 <div class="toolbar">
   <div class="wrap">
-    <input class="search" id="q" type="search" placeholder="Film, Kaiju, Jahr …" aria-label="Im Archiv suchen">
+    <input class="search" id="q" type="search" placeholder="Titel, Folge, Kaiju …" aria-label="Im Archiv suchen">
+    <select id="kind" aria-label="Format">
+      <option value="">Alle Formate</option><option>Film</option><option>Serie</option><option>Kurzfilm</option>
+    </select>
     <select id="kaiju" aria-label="Kaiju"><option value="">Alle Kaiju</option></select>
     <div class="chips" id="filters" role="group" aria-label="Fassungen">
       <button class="chip" data-f="sub">O-Ton + UT</button>
       <button class="chip" data-f="de">Deutsch</button>
       <button class="chip" data-f="dub">DUB</button>
       <button class="chip" data-f="color">Colorized</button>
-      <button class="chip" data-f="play">Web</button>
+      <button class="chip" data-f="play">Im Archiv abspielbar</button>
     </div>
   </div>
 </div>
@@ -44,13 +47,17 @@
   <div id="results"></div>
 </main>
 <footer class="wrap">
-  Alle Videos werden vom <a href="https://archive.org">Internet Archive</a> gestreamt und sind dort von Nutzern hochgeladen. Diese Seite hostet keine Filme, sie verlinkt nur. Verfügbarkeit und Qualität hängen vom jeweiligen Upload ab.
+  Videos stammen von Bilibili und vom <a href="https://archive.org">Internet Archive</a>. Diese Seite hostet keine Filme, sie verlinkt nur. Verfügbarkeit und Qualität hängen vom jeweiligen Upload ab.
 </footer>
 
 <script src="films.js"></script>
 <script src="extra.js"></script>
+<script src="program.js"></script>
+<script src="streams.js"></script>
+<script src="library.js"></script>
 <script src="paths.js"></script>
 <script src="common.js"></script>
+<script src="episodes.js"></script>
 <script src="map.js"></script>
 <script src="catalog.js"></script>
 </body>

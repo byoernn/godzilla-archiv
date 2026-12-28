@@ -34,6 +34,25 @@ const paths = [
   ['Gamera the Brave','Unabhängiger Neustart.',['brave']]
 ];
 
+paths.push(
+  ['Vorläufer','Frühe Monsterfilme, einzeln wählbar.',['lost-world','joe','beast','them'],true],
+  ['Kong · Original','Der zweite Film folgt auf die Expedition von 1933.',['kong33','son-kong']],
+  ['Kong · 1976','Neuverfilmung und Fortsetzung.',['kong76','kong86']],
+  ['Kong · 2005','Eigenständige Neuverfilmung.',['kong05']],
+  ['Daimajin','Drei unabhängige Geschichten von 1966.',['daimajin','return-majin','wrath-majin'],true],
+  ['International','Unabhängige Filme aus verschiedenen Ländern.',features.filter(x=>x[3]==='International').map(x=>x[0]),true],
+  ['Ultra','Ultra Q und Ultraman sind die Anfänge. Beide neueren Filme sind eigene Einstiege.',['ultra-q','ultraman','shin-ultra','rising'],true],
+  ['Pacific Rim','Die Serie erzählt eine eigene Geschichte nach den Filmen.',['rim','uprising','black']],
+  ['Fest Godzilla','Kurzfilme der ersten Festivalreihe.',['fest1','fest2','fest3','fest4','fest5']],
+  ['Gigan Rex','Zwei CGI-Kurzfilme.',['rex','mega23']],
+  ['Fest Godzilla II','Tokyo Vanishing folgt direkt auf Shinjuku Burning.',['shinjuku','tokyo26']],
+  ['Zone Fighter','Optionaler TV-Abzweig nach Megalon. Godzilla tritt in fünf Episoden auf.',['zone']],
+  ['Godzilla im Fernsehen','Separate Serien. The Series setzt den US-Film von 1998 fort.',['hanna','gts','singular','chibi'],true],
+  ['Gamera Rebirth','Eigenständige Anime-Serie.',['g-rebirth']],
+  ['MonsterVerse · Serien','Ergänzungen zu Kong: Skull Island und Godzilla (2014).',['monarch','skull-tv'],true]
+);
+paths.find(p=>p[0]==='Tōhō · Einzelgeschichten')[2].push('treasures','amoeba','daigoro','orochi');
+
 const monsters = {
  'godzilla-raids-again-1955':'Anguirus',
  'king-kong-vs-godzilla-1962':'King Kong, Giant Octopus',
@@ -72,6 +91,13 @@ const monsters = {
  'godzilla-x-kong-2024':'King Kong, Skar King, Shimo, Suko, Mothra, Tiamat, Scylla, Drownviper, Wart Dog'
 };
 const aliases = {
+ 'amoeba':'Yog Monster from Space Monster des Grauens Kamoeba',
+ 'beast':'Panik in New York','them':'Formicula','gappa':'Gappa Frankensteins fliegende Monster',
+ 'zone':'Ryusei Ningen Zone Meteor Man Zone','kong33':'Die Fabel von King Kong',
+ 'gts':'Godzilla Die Serie','orochi':'Yamato Takeru','host':'Gwoemul','ultra-q':'Ultra Q',
+ 'lost-world':'Die verlorene Welt','monarch':'Monarch Legacy of Monsters',
+ 'jiger':'Gamera gegen Jiggar','viras':'Frankensteins Weltraummonster greift an',
+ 'super-monster':'Gameras Kampf gegen Frankensteins Monster',
  'godzilla-vs-megalon-1973':'King Kong – Dämonen aus dem Weltall',
  'rodan':'Die fliegenden Monster von Osaka',
  'varan':'Varan the Unbelievable', 'baragon':'Frankenstein Conquers the World',
@@ -80,6 +106,7 @@ const aliases = {
 };
 const alternatives = new Set(['godzilla-kotm-1956','godzilla-1985']);
 for (const f of window.FILMS) {
+  f.kind = f.kind || 'Film';
   f.cast = f.cast || ['Godzilla', ...(monsters[f.id] || '').split(', ').filter(Boolean)];
   f.path = paths.findIndex(p => p[2].includes(f.id));
   f.line = f.line || 'Godzilla';
@@ -89,11 +116,12 @@ function routeFor(f) {
 }
 function catalogParams(p) {
   const result = new URLSearchParams();
-  for (const k of ['view','line','q','kaiju','filters','path']) if (p.get(k)) result.set(k,p.get(k));
+  for (const k of ['view','line','q','kaiju','filters','path','kind']) if (p.get(k)) result.set(k,p.get(k));
   return result;
 }
 function watchLink(f, p) {
   const out = catalogParams(p);
   out.set('film',f.id);
+  if (f.ep) out.set('ep',String(f.ep));
   return 'watch.html?' + out;
 }

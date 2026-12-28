@@ -1,6 +1,7 @@
 // Gemeinsame Helfer für Liste und Anschauen-Seite
 const LANGS = {
-  sub: { label: 'SUB', long: 'SUB – Japanisch mit engl. Untertiteln' },
+  sub: { label: 'SUB', long: 'Originalton mit englischen Untertiteln' },
+  silent: { label:'Stummfilm', long:'Englische Zwischentitel' },
   dub: { label: 'DUB', long: 'DUB – Englische Synchronfassung' },
   en:  { label: 'Original (EN)', long: 'Englisches Original' },
   de:  { label: 'Deutsch', long: 'Deutsche Synchronfassung' },
@@ -11,7 +12,7 @@ const PICS = {
   color: { label: 'Colorized' },
   bw:    { label: 'Schwarz-Weiß' },
 };
-const LANG_ORDER = ['sub', 'dub', 'en', 'de', 'ja'];
+const LANG_ORDER = ['sub', 'de', 'dub', 'en', 'ja', 'silent'];
 const PIC_ORDER = ['orig', 'color', 'bw'];
 
 function encPath(p) { return p.split('/').map(encodeURIComponent).join('/'); }

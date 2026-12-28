@@ -1,20 +1,22 @@
 // The shared axis is release year. Only ordered films of one route share a solid line.
-const lanes = ['Tōhō & Mothra','Godzilla','Gamera & MonsterVerse'];
+const lanes = ['Tōhō · Mothra · Ultra','Godzilla','Gamera · MonsterVerse','Kong · Weitere'];
 function lane(f) {
-  if (paths[f.path][0] === 'MonsterVerse' || f.line === 'Gamera') return 2;
-  return f.line === 'Godzilla' ? 1 : 0;
+  if (paths[f.path][0]==='MonsterVerse' || ['Gamera','MonsterVerse'].includes(f.line)) return 2;
+  if (f.line==='Godzilla') return 1;
+  return ['Mothra','Tōhō','Ultra','Daimajin'].includes(f.line)?0:3;
 }
 function station(f,p) {
+  if(f.episodes) return seriesCard(f,p,true);
   const [name,note,ids,independent] = paths[f.path];
   const order = ids.filter(id=>!alternatives.has(id));
   const idx = order.indexOf(f.id);
   const optional = alternatives.has(f.id);
   const intro = independent || order.length===1;
   const label = optional ? 'US-Umschnitt' : intro ? 'Einzeln' : idx===0 ? 'Einstieg' : (idx+1)+' / '+order.length;
-  const preferred = ['sub','de','dub'].find(k => active.has(k));
-  const href = watchLink(f,p) + (preferred ? '&lang='+preferred : '');
+  const href=playbackLink(f,p);
   const source = !f.sources.length ? 'UT offen' : f.sources.every(s=>s.external) ? 'MKV' : '';
   const context = {
+    'amoeba':'Kamoebas · später in Tokyo S.O.S.',
     'return-of-godzilla-1984':'Weiter ab Godzilla (1954)',
     'godzilla-against-mechagodzilla-2002':'Weiter ab Godzilla (1954)',
     'tokyo-sos-2003':'Hintergrund · Mothra (1961)',
@@ -24,7 +26,7 @@ function station(f,p) {
   }[f.id];
   return `<a id="stop-${f.id}" class="station track${lane(f)} ${optional?'alternate':idx===0||intro?'origin':''}"
     href="${esc(href)}" title="${esc(note)}"><i aria-hidden="true"></i>
-    <small>${esc(name.split(' · Einzel')[0])} · ${label}</small>
+    <small>${f.kind==='Kurzfilm'?'Kurzfilm · ':''}${esc(name.split(' · Einzel')[0])} · ${label}</small>
     <strong>${esc(f.title)}</strong>
     ${context ? '<span>'+esc(context)+'</span>' : ''}${source?'<em>'+source+'</em>':''}</a>`;
 }
@@ -62,7 +64,7 @@ function drawMap() {
     // Route the crossover through the gap above the destination year.
     const dest = document.getElementById('stop-'+b);
     const mid = dest.closest('.period').getBoundingClientRect().top - bounds.top;
-    const d = extra && u-x < 25
+    const d = extra && Math.abs(u-x) < 25
       ? `M${x} ${y} h-9 V${v} H${u}`
       : extra
       ? `M${x} ${y} V${mid-6} Q${x} ${mid} ${x+6} ${mid} H${u-6} Q${u} ${mid} ${u} ${mid+6} V${v}`
@@ -74,6 +76,8 @@ function drawMap() {
     const order = ids.filter(id=>!alternatives.has(id));
     order.slice(1).forEach((id,i)=>connect(order[i],id));
   }
+  connect('godzilla-vs-megalon-1973','zone',true);
+  connect('godzilla-1998','gts',true);
   connect('mothra','mothra-vs-godzilla-1964',true);
   box.querySelector('svg').innerHTML = lines;
 }
@@ -89,5 +93,6 @@ function mountMap() {
   };
   observer = new ResizeObserver(drawMap);
   observer.observe(box);
+  box.addEventListener('toggle',drawMap,true);
   drawMap();
 }
