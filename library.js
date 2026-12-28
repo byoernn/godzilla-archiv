@@ -94,12 +94,14 @@ function addPlatform(id,platform,videoId,lang,pic,note,width,height) {
     width,height,note:platform+(note?' · '+note:'')});
 }
 // Ohne Quelle führt der Eintrag zu einer Websuche in einem neuen Tab.
-function searchLink(f) {
+function searchQuery(f) {
   const series = f.ep && window.FILMS.find(s=>s.id===f.id && s.episodes);
   const title = f.title.replace(/\s*\(gesperrt\)/,'');
-  const q = series ? `${series.title} ${title} stream` : `${title} ${f.year} stream`;
-  return 'https://www.ecosia.org/search?q='+encodeURIComponent(q);
+  return series ? `${series.title} ${title}` : `${title} ${f.year}`;
 }
+function searchLink(f) { return 'https://www.ecosia.org/search?q='+encodeURIComponent(searchQuery(f)+' stream'); }
+// YouTube ohne API-Schlüssel: Die Suche öffnet sich in einem neuen Tab.
+function youtubeLink(f) { return 'https://www.youtube.com/results?search_query='+encodeURIComponent(searchQuery(f)); }
 // Link-Attribute für Liste, Karte und Folgen.
 function entryHref(f,p) {
   if (f.sources.length || f.episodes || f.pluto) return `href="${esc(playbackLink(f,p))}"`;
