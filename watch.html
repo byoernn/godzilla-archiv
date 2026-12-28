@@ -160,7 +160,6 @@ function render(keepTime) {
   document.getElementById('open').textContent='Auf archive.org öffnen ↗';
   // Untertitel
   const subSel = document.getElementById('subs');
-  const tl = { eng: 'Englisch', jpn: 'Japanisch', cc: 'Englisch (CC)' };
   if (state.sub === null || (state.sub !== 'off' && !s.tracks.some(t => t.lang === state.sub))) {
     state.sub = (state.lang === 'sub' || state.lang === 'ja') && s.tracks.some(t => t.lang === 'eng') ? 'eng' : 'off';
   }
@@ -189,7 +188,7 @@ function render(keepTime) {
     v.src = streamUrl + (s.item==='gfest5' ? '#t=429' : '');
     s.tracks.forEach(tr => {
       const el = document.createElement('track');
-      el.kind = 'subtitles'; el.src = tr.src; el.srclang = tr.lang === 'jpn' ? 'ja' : 'en';
+      el.kind = 'subtitles'; el.src = tr.src; el.srclang = {jpn: 'ja', deu: 'de'}[tr.lang] || 'en';
       el.label = tl[tr.lang] || tr.lang;
       v.appendChild(el);
     });
@@ -244,10 +243,12 @@ function renderAll(current) {
   });
 }
 
+// Namen der Untertitelspuren in der Auswahl.
+const tl = { eng: 'Englisch', deu: 'Deutsch', jpn: 'Japanisch', cc: 'Englisch (CC)' };
 function applySubs() {
   const v = document.querySelector('#player video'); if (!v) return;
   for (const tt of v.textTracks) {
-    const want = state.sub !== 'off' && (tt.label === ({ eng: 'Englisch', jpn: 'Japanisch', cc: 'Englisch (CC)' }[state.sub]));
+    const want = state.sub !== 'off' && tt.label === tl[state.sub];
     tt.mode = want ? 'showing' : 'disabled';
   }
 }

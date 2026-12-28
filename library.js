@@ -47,7 +47,10 @@ function bestQuality(f) {
 }
 // Untertiteldateien liegen im Ordner subs, weil archive.org .srt ohne CORS ausliefert.
 const subtitleFiles = {SPACEAMOEBAJapEngSub:'amoeba', gfest5:'fest5', 'gappa-the-triphibian-monsters-1967':'gappa',
-  'battle-in-outer-space-original-japanese-cut':'bios-dvd', 'battle.-in.-outer.-space.-1959.4-k.-upgrayedd':'bios-4k', 'godzilla-vs.-megalon_202311':'mega23'};
+  'battle-in-outer-space-original-japanese-cut':'bios-dvd', 'battle.-in.-outer.-space.-1959.4-k.-upgrayedd':'bios-4k', 'godzilla-vs.-megalon_202311':'mega23',
+  orochi_202209:'orochi'};
+// Untertitel, die es zusätzlich auf Deutsch gibt (subs/NAME.deu.vtt).
+const germanSubtitles = new Set(['orochi']);
 const defaultNotes = {sub:'Originalton · englische UT', dub:'Englische Synchronfassung', en:'Englisches Original',
   de:'Deutsche Synchronfassung', ja:'Japanisch ohne Untertitel'};
 function sourcesFor(key) {
@@ -56,6 +59,7 @@ function sourcesFor(key) {
   return (archiveStreams[key] || []).map(([item,file,min,size,lang,pic,note,extra])=>{
     const sub = subtitleFiles[item];
     const tracks = sub ? [{lang:'eng',src:'subs/'+sub+'.eng.vtt'}] : [];
+    if (germanSubtitles.has(sub)) tracks.push({lang:'deu',src:'subs/'+sub+'.deu.vtt'});
     return {item,file,min,size,lang,pic,tracks,stream:file,...extra,
       note:note || defaultNotes[lang] || ''};
   });

@@ -33,6 +33,14 @@ Für die Ergänzungen wurden 129 MP4-Quellen auf archive.org und fünf Bilibili-
 
 Diese Regel gilt seit dem Abschnitt „Fassungen und neue Titel“ nicht mehr. Die neue Regel steht dort.
 
+## Eigene Untertitel für Orochi am 28.12.2026
+
+- Orochi, the Eight-Headed Dragon (Yamato Takeru, 1994) hat jetzt englische und deutsche Untertitel zum japanischen Ton. Tags: JP · EN-SUB · DE-SUB.
+- Entstanden aus einer Maschinen-Mitschrift (Whisper large-v3) mit KI-Übersetzung. Die Dateien `subs/orochi.eng.vtt` und `subs/orochi.deu.vtt` sagen das in einer NOTE-Zeile.
+- Die Anschauen-Seite kann jetzt deutsche Untertitelspuren anzeigen. Behoben: Die Untertitelauswahl hatte eine zweite Namensliste ohne Deutsch.
+- Werkzeuge und Anleitung für weitere Filme: `tools/untertitel/`.
+- Gamera vs. Jiger war als Pilot geplant. Die archive.org-Datei hat aber den englischen Ton, daher wurde Orochi gewählt.
+
 ## Prüfung der Kategorien und Info-Seite am 28.12.2026
 
 - Alle 131 Einträge gehören genau einer Kategorie der Kaiju-Karte an, keiner fehlt, keiner ist doppelt.

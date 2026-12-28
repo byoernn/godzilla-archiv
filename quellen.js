@@ -13,7 +13,7 @@ const moreStreams = {
   "super-monster": [["super-monster-fixed-audio", "Super Monster (fixed audio).mp4", 88, 517227336, "dub", "orig", "Englische Exportfassung · VHS"]],
   "kong76": [["KingKong1976", "King Kong (1976).mp4", 134, 449469485, "en", "orig", ""]],
   "kong86": [["king-kong-lives-1986_202601", "King Kong Lives 1986.ia.mp4", 101, 313648365, "en", "orig", ""]],
-  "orochi": [["orochi_202209", "Orochi.ia.mp4", 110, 3563678595, "ja", "orig", "Japanisch ohne Untertitel"]],
+  "orochi": [["orochi_202209", "Orochi.ia.mp4", 110, 3563678595, "sub", "orig", "Originalton · englische und deutsche UT (KI-Übersetzung)"]],
   "kong05": [["king-kong-ultimate-edition", "King Kong Ultimate Edition.ia.mp4", 225, 1361853390, "en", "orig", "Langfassung"]],
   "colossal": [["colossal-part-1-solar-flix", "Colossal Part 1 SolarFlix.ia.mp4", 54, 634198258, "en", "orig", "Teil 1 von 2"], ["colossal-part-1-solar-flix", "Colossal Part 2 SolarFlix.ia.mp4", 56, 683238089, "en", "orig", "Teil 2 von 2"]],
   "troll": [["troll_2022", "Troll.2022.ia.mp4", 104, 1255403916, "dub", "orig", "Englische Synchronfassung"]],
