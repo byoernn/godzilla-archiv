@@ -52,9 +52,10 @@ const subtitleFiles = {SPACEAMOEBAJapEngSub:'amoeba', gfest5:'fest5', 'gappa-the
   // Sammlungen mit mehreren Filmen: Schlüssel ist Item|Datei.
   'fest-godzilla-5-all-monsters-showdown-2024|Fest Godzilla - Godzilla Appears at Godzilla Fest (2020).ia.mp4':'fest1',
   'fest-godzilla-5-all-monsters-showdown-2024|Fest Godzilla 3 - Gigan Attacks (2022).ia.mp4':'fest3',
-  'fest-godzilla-5-all-monsters-showdown-2024|Fest Godzilla 4 - Operation Jet Jaguar (2023).ia.mp4':'fest4'};
+  'fest-godzilla-5-all-monsters-showdown-2024|Fest Godzilla 4 - Operation Jet Jaguar (2023).ia.mp4':'fest4',
+  'fest-godzillaii-tokyo-vanishing-full':'tokyo26'};
 // Untertitel, die es zusätzlich auf Deutsch gibt (subs/NAME.deu.vtt).
-const germanSubtitles = new Set(['orochi','fest1','fest3','fest4']);
+const germanSubtitles = new Set(['orochi','fest1','fest3','fest4','tokyo26']);
 // Filme ohne gesprochenen Text brauchen keine Untertitel.
 const noDialogue = new Set(['fest2']);
 const defaultNotes = {sub:'Originalton · englische UT', dub:'Englische Synchronfassung', en:'Englisches Original',
