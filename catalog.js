@@ -21,6 +21,7 @@ function matches(f) {
   if ($('kind').value && f.kind!==$('kind').value) return false;
   if (view==='main' && !$('kind').value && f.kind!=='Film') return false;
   if (!f.episodes && !formatMatches(f,active)) return false;
+  if (f.episodes && active.has('unseen') && seenCount(f)===f.episodes.length) return false;
   if ($('line').selectedIndex && f.line !== $('line').value &&
       !($('line').value === 'MonsterVerse' && paths[f.path]?.[0] === 'MonsterVerse')) return false;
   if ($('kaiju').value && !f.cast.includes($('kaiju').value)) return false;
@@ -29,6 +30,10 @@ function matches(f) {
   return $('q').value.trim().split(/\s+/).every(t => text.includes(normalize(t)));
 }
 function badges(f) {
+  const seen = isSeen(f) ? '<span class="b seen">✓ Gesehen</span>' : '';
+  return seen + sourceBadges(f);
+}
+function sourceBadges(f) {
   const {langs,pics} = availability(f);
   if (!f.sources.length) return '<span class="b pending">Quelle offen</span>'+(f.pluto ? '<span class="b platform">Pluto TV ↗</span>' : '<span class="b platform">Ecosia-Suche ↗</span>');
   const labels = langTags(f).map(t=>[tagClass(t),t]);
@@ -48,7 +53,7 @@ function card(f,p) {
   const thumb = filmThumb(f);
   const title = esc(f.title);
   const meta = [alternatives.has(f.id) ? 'Alternative US-Fassung' : '',paths[f.path]?.[0],f.title_ja].filter(Boolean).join(' · ');
-  return `<li><a class="film" ${entryHref(f,p)}>
+  return `<li><a class="film${isSeen(f)?' seen':''}" ${entryHref(f,p)}>
     <div class="yr">${f.year}</div>
     ${thumb ? `<img class="th" alt="" loading="lazy" src="${esc(thumb)}">` : '<div class="th placeholder">怪獣</div>'}
     <div><h2>${title}</h2><div class="sub">${esc(meta)}</div>
@@ -69,7 +74,8 @@ function render() {
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.view===view));
   document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',active.has(b.dataset.f)));
   const found = films.filter(matches);
-  $('count').textContent = found.length+' von '+films.length+' Einträgen';
+  const seenTotal = films.filter(f=>!f.episodes && isSeen(f)).length;
+  $('count').textContent = found.length+' von '+films.length+' Einträgen'+(seenTotal ? ' · '+seenTotal+(seenTotal===1?' Film':' Filme')+' gesehen' : '');
   $('guide').textContent = view === 'tree'
     ? 'Serien aufklappen, um Folgen zu wählen. Linien zeigen die Reihenfolge, gestrichelte Verbindungen sind optional. Warum welche Filme zusammengehören, steht unter „Kategorien erklärt“.'
     : 'Nach Ersterscheinung · JP, EN … = Originalton · EN-SUB = englische Untertitel · EN-DUB, DE-DUB = Synchronfassung · UT offen = Originalton mit Untertiteln fehlt · 720p = beste Bildqualität · ↗ = externer Webplayer · MKV = externer Player';
@@ -105,6 +111,8 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
   $('line').selectedIndex = view==='main' ? 1 : 0;
   render();
 });
+// Nach dem Zurückgehen von der Anschauen-Seite die Gesehen-Markierungen neu lesen.
+addEventListener('pageshow', e => { if (e.persisted) { seenCache = null; render(); } });
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
   const key=b.dataset.f;
   active.has(key) ? active.delete(key) : active.add(key);

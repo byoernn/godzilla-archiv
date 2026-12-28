@@ -42,6 +42,13 @@ Diese Regel gilt seit dem Abschnitt „Fassungen und neue Titel“ nicht mehr. D
 - Neue Seite `info.html` „Kaiju-Karte erklärt“. Sie erklärt Kategorie, Reihe und die Markierungen der Karte. Für jede der 34 Kategorien steht dort, warum sie getrennt ist, welche Handlung sie erzählt und welche Filme dazugehören. Die Texte stehen in `karte-info.js`. Links führen von der Karte („Kategorien erklärt“, „Mehr dazu“) und von der Anschauen-Seite dorthin. `check-catalog.cjs` prüft, dass jede Kategorie eine Erklärung hat.
 - Bewusst so gelassen: Die Reihe „King Kong“ enthält nur die Kong-eigenen Filme. King Kong vs. Godzilla, King Kong Escapes und die MonsterVerse-Filme findest du über den Kaiju-Filter „King Kong“. Die Zusammenhänge der Fest-Kurzfilme von 2020 bis 2024 sind nicht im Einzelnen belegt. Sie bleiben eine gemeinsame Kategorie.
 
+## Gesehen-Markierung und Untertitel am 28.12.2026
+
+- Filme und einzelne Folgen lassen sich auf der Anschauen-Seite als gesehen markieren. Ein zweiter Tipp nimmt die Markierung zurück. Liste, Kaiju-Karte und Folgenliste zeigen „✓ Gesehen“, Serien zeigen die Zahl der gesehenen Folgen. Der Filter „Nicht gesehen“ blendet Gesehenes aus.
+- Die Markierungen liegen nur im Browser des Geräts (localStorage). Es gibt kein Konto und keine Übertragung. Auf einem anderen Gerät oder nach dem Löschen der Browserdaten sind sie weg.
+- Neu mit englischen Untertiteln: Battle in Outer Space (Toho-DVD in japanischer Kinofassung und ein Remaster, jeweils mit SRT aus dem Upload) und der Kurzfilm Godzilla vs. Megalon (2023, 1080p). Die Untertitel liegen als WebVTT in `subs/`.
+- Weiter gesucht auf archive.org (mit japanischen und US-Titeln), Odysee und Dailymotion für Gamera vs. Jiger, Viras, Super Monster, die Daimajin-Fortsetzungen, Yongary, Orochi, Troll, die Anime-Trilogie, Minus Zero und die Fest-Kurzfilme. Dort gab es keine weiteren Fassungen mit Originalton und englischen oder deutschen Untertiteln. Die Daimajin-Trilogie liegt als MKV vor. Ob die Dateien Untertitelspuren enthalten, ließ sich ohne Download nicht prüfen.
+
 ## Pluto TV, Niconico, Rumble und YouTube am 28.12.2026
 
 - Pluto TV ist als Link eingebunden („Bei Pluto TV ↗“ in Liste und Anschauen-Seite) für 18 Filme und 3 Serien. Dazu gehören die ganze Gamera-Reihe, Invasion of Astro-Monster, Ebirah, All Monsters Attack, Gorgo (4K), King Kong (1976), King Kong Lives, die Kong-Zeichentrickfilme, Cloverfield, Shin Ultraman, Ultraman, Ultra Q und Kong: The Animated Series. Pluto TV ist kostenlos mit Werbung. Es lässt sich nicht einbetten und nennt keine Sprache und keine Untertitel. Deshalb ist es keine Quelle mit Tags. Das Angebot hängt vom Land ab. Die Suche lief im US-Katalog, in Deutschland kann ein Titel fehlen.

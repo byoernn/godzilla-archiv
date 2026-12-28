@@ -241,3 +241,9 @@ body:has(.network) .toolbar{position:static}
 .cat-films span{color:var(--muted);font-size:13px;margin-left:auto}
 .maplink{display:inline-block;margin:4px 0 8px;color:var(--accent2);font-size:14px}
 .infolink{color:var(--accent2);font-size:14px;white-space:nowrap}
+/* Gesehen */
+.b.seen{color:#0b0d0c;background:var(--accent);text-transform:none}
+.film.seen h2,.film.seen .th{opacity:.6}
+.episode.seen span,.station.seen strong{opacity:.75}
+.seen-toggle{margin:4px 0 12px;min-height:44px}
+.seen-toggle[aria-pressed="true"]{background:var(--accent);color:#0b0d0c;border-color:var(--accent)}

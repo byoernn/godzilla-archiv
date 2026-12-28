@@ -25,10 +25,10 @@ function station(f,p) {
     'godzilla-kotm-1956':'Variante von Godzilla (1954)',
     'godzilla-1985':'Variante von The Return of Godzilla (1984)'
   }[f.id];
-  return `<a id="stop-${f.id}" class="station track${lane(f)} ${optional?'alternate':idx===0||intro?'origin':''}"
+  return `<a id="stop-${f.id}" class="station track${lane(f)}${isSeen(f)?' seen':''} ${optional?'alternate':idx===0||intro?'origin':''}"
     href="${esc(href)}"${newTab} title="${esc(note)}"><i aria-hidden="true"></i>
     <small>${f.kind==='Kurzfilm'?'Kurzfilm · ':''}${esc(name.split(' · Einzel')[0])} · ${label}</small>
-    <strong>${esc(f.title)}</strong>
+    <strong>${isSeen(f)?'✓ ':''}${esc(f.title)}</strong>
     ${context ? '<span>'+esc(context)+'</span>' : ''}${source?'<em>'+source+'</em>':''}</a>`;
 }
 let observer;

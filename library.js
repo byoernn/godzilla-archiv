@@ -46,7 +46,8 @@ function bestQuality(f) {
   return f.sources.map(qualityLabel).filter(Boolean).sort((a,b)=>order.indexOf(b)-order.indexOf(a))[0] || '';
 }
 // Untertiteldateien liegen im Ordner subs, weil archive.org .srt ohne CORS ausliefert.
-const subtitleFiles = {SPACEAMOEBAJapEngSub:'amoeba', gfest5:'fest5', 'gappa-the-triphibian-monsters-1967':'gappa'};
+const subtitleFiles = {SPACEAMOEBAJapEngSub:'amoeba', gfest5:'fest5', 'gappa-the-triphibian-monsters-1967':'gappa',
+  'battle-in-outer-space-original-japanese-cut':'bios-dvd', 'battle.-in.-outer.-space.-1959.4-k.-upgrayedd':'bios-4k', 'godzilla-vs.-megalon_202311':'mega23'};
 const defaultNotes = {sub:'Originalton · englische UT', dub:'Englische Synchronfassung', en:'Englisches Original',
   de:'Deutsche Synchronfassung', ja:'Japanisch ohne Untertitel'};
 function sourcesFor(key) {
@@ -108,7 +109,28 @@ function entryHref(f,p) {
   return `href="${esc(searchLink(f))}" target="_blank" rel="noopener" title="Bei Ecosia suchen"`;
 }
 function episodeName(ep) { return ep.code+' · '+ep.title; }
-function formatMatches(f,filters) {
+// Gesehen-Markierung. Sie liegt nur im Browser dieses Geräts (localStorage), es gibt kein Konto.
+const SEEN_KEY = 'kaiju-archiv-gesehen';
+let seenCache = null;
+function seenSet() {
+  if (!seenCache) {
+    try { seenCache = new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]')); }
+    catch { seenCache = new Set(); }
+  }
+  return seenCache;
+}
+function seenKey(f) { return f.ep ? f.id+'#'+f.ep : f.id; }
+function isSeen(f) { return seenSet().has(seenKey(f)); }
+function setSeen(f,on) {
+  const s = seenSet();
+  on ? s.add(seenKey(f)) : s.delete(seenKey(f));
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify([...s])); } catch {}
+}
+function seenCount(f) { return f.episodes ? f.episodes.filter(isSeen).length : (isSeen(f) ? 1 : 0); }
+if (typeof addEventListener === 'function') addEventListener('storage', e => { if (e.key === SEEN_KEY) seenCache = null; });
+function formatMatches(f,all) {
+  if (all.has('unseen') && isSeen(f)) return false;
+  const filters = new Set([...all].filter(k=>k!=='unseen'));
   const sources=f.sources.filter(s=>(!filters.has('play') || !s.external) && (!filters.has('color') || s.pic==='color'));
   if (!sources.length && filters.size) return false;
   return ['sub','de','dub'].every(k=>!filters.has(k)||sources.some(s=>s.lang===k));
