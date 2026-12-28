@@ -25,7 +25,8 @@ const PLATFORMS = {
   Dailymotion:{page:id=>'https://www.dailymotion.com/video/'+id, embed:id=>'https://www.dailymotion.com/embed/video/'+id},
   Odysee:{page:id=>{const [n,c]=id.split(':');return 'https://odysee.com/'+enc(n)+':'+c;},
     embed:id=>{const [n,c]=id.split(':');return 'https://odysee.com/$/embed/'+enc(n)+'/'+c;}},
-  PeerTube:{page:url=>url.replace('/videos/embed/','/w/'), embed:url=>url}
+  PeerTube:{page:url=>url.replace('/videos/embed/','/w/'), embed:url=>url},
+  Niconico:{page:id=>'https://www.nicovideo.jp/watch/'+id, embed:id=>'https://embed.nicovideo.jp/watch/'+id}
 };
 function platformUrl(s) { return PLATFORMS[s.platform].page(s.videoId); }
 function platformEmbed(s) { return PLATFORMS[s.platform].embed(s.videoId); }
@@ -101,7 +102,7 @@ function searchLink(f) {
 }
 // Link-Attribute für Liste, Karte und Folgen.
 function entryHref(f,p) {
-  if (f.sources.length || f.episodes) return `href="${esc(playbackLink(f,p))}"`;
+  if (f.sources.length || f.episodes || f.pluto) return `href="${esc(playbackLink(f,p))}"`;
   return `href="${esc(searchLink(f))}" target="_blank" rel="noopener" title="Bei Ecosia suchen"`;
 }
 function episodeName(ep) { return ep.code+' · '+ep.title; }

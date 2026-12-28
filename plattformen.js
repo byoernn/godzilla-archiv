@@ -51,5 +51,33 @@ const platformSources = [
   ["viras", "Odysee", "325-Destroy-All-Planets-1968:89fe87b34b34b74734d3d7edb6f65cd8b0dfeada", "dub", "orig", "„Destroy All Planets“ · US-Fassung", 640, 480],
   ["viras", "Dailymotion", "xb1igdm", "dub", "orig", "„Destroy All Planets“ · US-Fassung", 640, 480],
   ["viras", "Dailymotion", "x9me4w2", "dub", "orig", "„Destroy All Planets“ · US-Fassung", 640, 480],
+  ["kong33","Niconico","sm39638097","en","color","Koloriert · japanische UT",0,0],
 ];
 for (const row of platformSources) addPlatform(...row);
+// Pluto TV ist kostenlos mit Werbung und lässt sich nicht einbetten. Sprache und Untertitel nennt Pluto nicht.
+// Das Angebot hängt vom Land ab. Geprüft im US-Katalog am 28.12.2026.
+const plutoLinks = {
+  'invasion-astro-monster-1965':['movies','invasion-of-astro-monster-1970-1-1'],
+  'ebirah-1966':['movies','ebirah-horror-of-the-deep-1968-1-1'],
+  'all-monsters-attack-1969':['movies','all-monsters-attack-1971-1-1'],
+  gamera:['movies','gamera-the-giant-monster-1965-1-1'],
+  gyaos:['movies','gamera-vs-gyaos-1967-1-1-ptv3'],
+  viras:['movies','gamera-vs-viras-1968-1-1-ptv3'],
+  jiger:['movies','gamera-vs-jiger-1970-1-1-ptv3'],
+  'super-monster':['movies','gamera-super-monster-1980-1-1'],
+  guardian:['movies','gamera-guardian-of-the-universe-1967-1-1'],
+  legion:['movies','gamera-2-attack-of-legion-1996-1-1-ptv3'],
+  iris:['movies','gamera-3-revenge-of-iris-1999-1-1-ptv3'],
+  gorgo:['movies','gorgo-4k-edition-1961-1-1'],
+  kong76:['movies','king-kong-1975-1-1'],
+  kong86:['movies','king-kong-lives-1986-1-1'],
+  'kong-atlantis':['movies','kong-king-of-atlantis-2004-1-1'],
+  'kong-jungle':['movies','kong-return-to-the-jungle-2006-1-1'],
+  cloverfield:['movies','cloverfield-1-1'],
+  'shin-ultra':['movies','shin-ultraman-2022-1-1'],
+  ultraman:['series','ultraman-shout-factory'],
+  'ultra-q':['series','ultra-q-ptv3'],
+  'kong-tas':['series','kong-the-animated-series']
+};
+for (const [id,[kind,slug]] of Object.entries(plutoLinks))
+  window.FILMS.find(f=>f.id===id).pluto = 'https://pluto.tv/on-demand/'+kind+'/'+slug;

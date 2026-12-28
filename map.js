@@ -13,7 +13,7 @@ function station(f,p) {
   const optional = alternatives.has(f.id);
   const intro = independent || order.length===1;
   const label = optional ? 'US-Umschnitt' : intro ? 'Einzeln' : idx===0 ? 'Einstieg' : (idx+1)+' / '+order.length;
-  const href=f.sources.length||f.episodes ? playbackLink(f,p) : searchLink(f);
+  const href=f.sources.length||f.episodes||f.pluto ? playbackLink(f,p) : searchLink(f);
   const newTab=href===searchLink(f) ? ' target="_blank" rel="noopener"' : '';
   const source = !f.sources.length ? 'Quelle offen · Suche ↗' : f.sources.every(s=>s.external) ? (f.sources[0].platform ? f.sources[0].platform+' ↗' : 'MKV') : needsSubtitles(f) ? 'UT offen' : '';
   const context = {

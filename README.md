@@ -33,6 +33,14 @@ Für die Ergänzungen wurden 129 MP4-Quellen auf archive.org und fünf Bilibili-
 
 Diese Regel gilt seit dem Abschnitt „Fassungen und neue Titel“ nicht mehr. Die neue Regel steht dort.
 
+## Pluto TV, Niconico, Rumble und YouTube am 28.12.2026
+
+- Pluto TV ist als Link eingebunden („Bei Pluto TV ↗“ in Liste und Anschauen-Seite) für 18 Filme und 3 Serien. Dazu gehören die ganze Gamera-Reihe, Invasion of Astro-Monster, Ebirah, All Monsters Attack, Gorgo (4K), King Kong (1976), King Kong Lives, die Kong-Zeichentrickfilme, Cloverfield, Shin Ultraman, Ultraman, Ultra Q und Kong: The Animated Series. Pluto TV ist kostenlos mit Werbung. Es lässt sich nicht einbetten und nennt keine Sprache und keine Untertitel. Deshalb ist es keine Quelle mit Tags. Das Angebot hängt vom Land ab. Die Suche lief im US-Katalog, in Deutschland kann ein Titel fehlen.
+- Niconico ist als Plattform mit eingebettetem Player eingebunden. Die offizielle Snapshot-Suche fand fast nur Musik, Talk und Ausschnitte. Neu: King Kong (1933) koloriert mit japanischen Untertiteln.
+- Rumble blockt automatische Anfragen mit einer Cloudflare-Prüfung. Eine Suche war nicht möglich.
+- YouTube braucht einen API-Schlüssel der YouTube Data API. Der Schlüssel muss im Header `X-Goog-Api-Key` gesendet werden und lässt sich nur auf claude.ai unter den Netzwerk-Geheimnissen der Umgebung hinterlegen. Nach dem Hinterlegen folgt die Suche nach offiziellen Kanälen (Tsuburaya, Tōhō).
+- Streaming-Seiten ohne geprüfte Lizenz (Typ Burning Series, movie4k) sind bewusst nicht eingebunden und wurden nicht durchsucht.
+
 ## Websuche und zweiter Suchlauf am 28.12.2026
 
 - Einträge und Folgen ohne Quelle öffnen in Liste, Kaiju-Karte und Folgenliste eine Ecosia-Suche in einem neuen Tab. Gesucht wird nach Titel, Jahr und „stream“, bei Folgen nach Serie, Folgentitel und „stream“. Die Anschauen-Seite zeigt dafür einen Knopf „Bei Ecosia suchen“. Die Suche zeigt auch kostenpflichtige Angebote.
@@ -94,7 +102,7 @@ Lokal mit `python -m http.server` starten. `node check-catalog.cjs` prüft Zuord
 - `films.js`: Filmdaten mit den archive.org-Quellen (Item, Datei, Fassung)
 - `subs/`: Untertitel (WebVTT), umgewandelt aus den SRT-Dateien der archive.org-Items. Sie liegen hier, weil archive.org keine CORS-Header für Untertitel sendet.
 
-Diese Seite hostet keine Videos, sie verweist auf das Internet Archive, Dailymotion, Odysee, PeerTube, Bilibili und BitChute.
+Diese Seite hostet keine Videos, sie verweist auf das Internet Archive, Dailymotion, Odysee, PeerTube, Niconico, Bilibili, BitChute und Pluto TV.
 
 ## Lizenz
 

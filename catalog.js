@@ -30,7 +30,7 @@ function matches(f) {
 }
 function badges(f) {
   const {langs,pics} = availability(f);
-  if (!f.sources.length) return '<span class="b pending">Quelle offen</span><span class="b platform">Ecosia-Suche ↗</span>';
+  if (!f.sources.length) return '<span class="b pending">Quelle offen</span>'+(f.pluto ? '<span class="b platform">Pluto TV ↗</span>' : '<span class="b platform">Ecosia-Suche ↗</span>');
   const labels = langTags(f).map(t=>[tagClass(t),t]);
   if (needsSubtitles(f)) labels.unshift(['pending','UT offen']);
   if (pics.has('color')) labels.push(['color','Colorized']);
@@ -40,6 +40,7 @@ function badges(f) {
   for (const name of new Set(f.sources.map(s=>s.platform).filter(Boolean)))
     labels.push(['platform',name+(PLATFORMS[name].embed?'':' ↗')]);
   if (f.sources.some(s=>s.external && !s.platform)) labels.push(['pending','MKV extern']);
+  if (f.pluto) labels.push(['platform','Pluto TV ↗']);
   return labels.map(([key,label])=>`<span class="b ${key}">${label}</span>`).join('');
 }
 function card(f,p) {

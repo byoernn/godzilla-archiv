@@ -31,6 +31,7 @@
     <button class="btn" id="mode" type="button">archive.org-Player verwenden</button>
     <a class="btn" id="open" target="_blank" rel="noopener">Auf archive.org öffnen ↗</a>
     <a class="btn" id="dl" target="_blank" rel="noopener">Videodatei ↗</a>
+    <a class="btn" id="pluto" target="_blank" rel="noopener" hidden title="Kostenlos mit Werbung, Angebot je nach Land">Bei Pluto TV ↗</a>
     <span style="flex:1"></span>
     <a class="btn" id="prev">← Vorheriger</a>
     <a class="btn" id="next">Nächster →</a>
@@ -39,7 +40,7 @@
   <section class="allsrc" id="allsrc"></section>
 </main>
 <footer class="wrap">
-  Dailymotion, Odysee und PeerTube laufen direkt auf der Seite, Bilibili und BitChute öffnen sich in einem neuen Tab. Die Qualität (zum Beispiel 720p) kommt aus den Angaben der Plattform. Weitere Videos kommen vom <a href="https://archive.org">Internet Archive</a>. Wenn ein Video nicht startet, probiere den archive.org-Player oder eine andere Quelle.
+  Dailymotion, Odysee, PeerTube und Niconico laufen direkt auf der Seite. Bilibili, BitChute und Pluto TV öffnen sich in einem neuen Tab. Pluto TV ist kostenlos mit Werbung, das Angebot hängt vom Land ab. Die Qualität (zum Beispiel 720p) kommt aus den Angaben der Plattform. Weitere Videos kommen vom <a href="https://archive.org">Internet Archive</a>. Wenn ein Video nicht startet, probiere den archive.org-Player oder eine andere Quelle.
 </footer>
 
 <script src="films.js"></script>
@@ -256,10 +257,11 @@ function updateUrl() {
   if (state.src) p.set('src', state.src);
   history.replaceState(null, '', '?' + p.toString());
 }
+if (entry.pluto) { const pl = document.getElementById('pluto'); pl.href = entry.pluto; pl.hidden = false; }
 if (film.sources.length) render();
 else {
-  for (const el of document.querySelectorAll('.controls,#mode,#open,#dl')) el.hidden = true;
-  document.getElementById('player').innerHTML = `<div class="external"><strong>Quelle offen</strong><p>Für diesen Eintrag ist noch keine freie Quelle bestätigt. Die Websuche zeigt aktuelle Angebote, auch kostenpflichtige.</p><a class="btn primary" target="_blank" rel="noopener" href="${esc(searchLink(film))}">Bei Ecosia suchen ↗</a></div>`;
+  for (const el of document.querySelectorAll('.controls,#mode,#open,#dl,#pluto')) el.hidden = true;
+  document.getElementById('player').innerHTML = `<div class="external"><strong>Quelle offen</strong><p>Für diesen Eintrag ist noch keine freie Quelle bestätigt. Die Websuche zeigt aktuelle Angebote, auch kostenpflichtige.</p>${entry.pluto ? `<a class="btn primary" target="_blank" rel="noopener" href="${esc(entry.pluto)}">Bei Pluto TV ansehen ↗</a> ` : ''}<a class="btn${entry.pluto ? '' : ' primary'}" target="_blank" rel="noopener" href="${esc(searchLink(film))}">Bei Ecosia suchen ↗</a></div>`;
 }
 </script>
 </body>
