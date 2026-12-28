@@ -60,7 +60,7 @@ if (selected) {
   document.getElementById('episode-controls').hidden=false;
   const picker=document.getElementById('choose-episode');
   for(const ep of entry.episodes) {
-    picker.add(new Option(episodeName(ep)+(ep.sources.length?'':' · UT offen'),ep.ep,false,ep===selected));
+    picker.add(new Option(episodeName(ep)+(ep.sources.length?(needsSubtitles(ep)?' · UT offen':''):' · Quelle offen'),ep.ep,false,ep===selected));
   }
   picker.onchange=()=>location.assign(watchLink(entry.episodes[picker.selectedIndex],params));
 }
@@ -110,7 +110,7 @@ function seg(el, keys, labels, current, enabled, onPick) {
   el.innerHTML = '';
   keys.forEach(k => {
     const b = document.createElement('button');
-    b.type = 'button'; b.textContent = labels[k].label; b.title = labels[k].long || labels[k].label;
+    b.type = 'button'; b.textContent = labels === LANGS ? langLabel(k, film) : labels[k].label; b.title = labels[k].long || labels[k].label;
     b.setAttribute('aria-pressed', k === current);
     b.disabled = !enabled(k);
     b.onclick = () => onPick(k);
@@ -206,7 +206,7 @@ function render(keepTime) {
 
   const hint = state.embed && s.tracks.length ? ' Hinweis: Im archive.org-Player können bei Sammlungen falsche Untertitel erscheinen. Für die richtigen Untertitel nimm den eigenen Player.' : '';
   document.getElementById('info').innerHTML =
-    `<b>${esc(PICS[s.pic].label)} · ${esc(LANGS[s.lang].long)}</b><br>` +
+    `<b>${esc(sourceTags(s,film).join(' · '))} · ${esc(PICS[s.pic].label)} · ${esc(LANGS[s.lang].long)}</b><br>` +
     `Quelle: <a href="${detailsUrl(s.item)}" target="_blank" rel="noopener">${esc(s.title || s.item)}</a><br>` +
     `Datei: <code>${esc(s.file)}</code> · ca. ${s.min} Min. · ${fmtSize(s.size)}` + esc(hint);
   updateUrl();

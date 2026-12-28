@@ -83,3 +83,25 @@ function needsSubtitles(f) {
   if (alternatives.has(f.id)) return false;
   return !f.sources.some(s=>['sub','en','silent'].includes(s.lang));
 }
+// Kurze Tags: Originalton, Untertitel, Synchronfassung, zum Beispiel JP · EN-SUB · DE-DUB.
+const originalLanguage = {pulgasari:'KO', yongary:'KO', host:'KO', peking:'ZH', troll:'NO'};
+function audioCode(f) {
+  return originalLanguage[f.id] || (f.sources.some(s=>s.lang==='en') ? 'EN' : 'JP');
+}
+function sourceTags(s,f) {
+  const code=audioCode(f);
+  return {sub:[code,'EN-SUB',...(/deutsche UT/.test(s.note||'')?['DE-SUB']:[])], en:['EN'], dub:['EN-DUB'],
+    de:['DE-DUB'], ja:[code], silent:['STUMM']}[s.lang] || [];
+}
+function langTags(f) {
+  const all=new Set(f.sources.flatMap(s=>sourceTags(s,f)));
+  const rank=t=>t.endsWith('-DUB')?2:t.endsWith('-SUB')?1:0;
+  return [...all].sort((a,b)=>rank(a)-rank(b));
+}
+function langLabel(lang,f) {
+  const s=f.sources.find(x=>x.lang===lang);
+  return s ? sourceTags(s,f).join(' · ') : lang;
+}
+function tagClass(tag) {
+  return tag==='DE-DUB'?'de':tag.endsWith('-DUB')?'dub':tag.endsWith('-SUB')?'sub':tag==='STUMM'?'ja':'en';
+}

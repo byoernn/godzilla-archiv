@@ -5,7 +5,7 @@ Statische Website mit Godzilla als Startansicht. Die Chronik sortiert alle Eintr
 - Die Freitextsuche und die Kaiju-Auswahl öffnen von der Startansicht aus das gesamte Archiv. Danach lässt sich die Reihe einschränken.
 - Auf der Kaiju-Karte blättert der Player innerhalb einer Folge und überspringt alternative US-Fassungen. Die Einzelgeschichten haben keinen automatischen Nachfolger. In der Gesamtchronik folgt er den Erscheinungsjahren. Über den Rücklink bleiben Filter und Suche erhalten.
 - Der Kaiju-Index enthält die wesentlichen Auftritte, keine vollständige Liste aller Archivbilder oder Cameos. Im Auswahlfeld zählt der genaue Name, im Suchfeld auch ein Teil des Namens.
-- O-Ton + UT steht für Originalton mit englischen Untertiteln. DE bezeichnet deutschen Ton. „Im Archiv abspielbar“ beschränkt die Auswahl auf den eigenen Webplayer. Bei externen MKVs muss die Spur im eigenen Player gewählt werden.
+- Tags zeigen kurz, was es gibt: JP, EN, KO … für den Originalton, EN-SUB oder DE-SUB für Untertitel, EN-DUB oder DE-DUB für Synchronfassungen, STUMM für Stummfilme. Beispiel: JP · EN-SUB · DE-DUB. „UT offen“ heißt, der Originalton mit Untertiteln fehlt noch. „Quelle offen“ heißt, es gibt noch gar keine Quelle. „Im Archiv abspielbar“ beschränkt die Auswahl auf den eigenen Webplayer. Bei externen MKVs muss die Spur im eigenen Player gewählt werden.
 
 ## Serien und weitere Filme am 28.12.2026
 
@@ -35,7 +35,7 @@ Diese Regel gilt seit dem Abschnitt „Fassungen und neue Titel“ nicht mehr. D
 
 ## Fassungen und neue Titel am 28.12.2026
 
-Regel: Ein fremdsprachiger Film braucht als Mindestanforderung den Originalton mit englischen oder deutschen Untertiteln. Englische Originale und Stummfilme erfüllen die Regel ohne Untertitel. Synchronfassungen (DUB, Deutsch) und Fassungen ohne Untertitel stehen als zusätzliche Wahl bereit. Fehlt der Originalton mit Untertiteln, zeigt die Liste „O-Ton + UT offen“, die Karte „UT offen“. Die Rangfolge der Sprachen ist: O-Ton + UT, englisches Original, DUB, Deutsch, Japanisch ohne UT.
+Regel: Ein fremdsprachiger Film braucht als Mindestanforderung den Originalton mit englischen oder deutschen Untertiteln. Englische Originale und Stummfilme erfüllen die Regel ohne Untertitel. Synchronfassungen (DUB, Deutsch) und Fassungen ohne Untertitel stehen als zusätzliche Wahl bereit. Fehlt der Originalton mit Untertiteln, zeigen Liste und Karte „UT offen“. Die Rangfolge ist: Originalton mit Untertiteln, englisches Original, EN-DUB, DE-DUB, Originalton ohne Untertitel.
 
 - 15 neue Einträge: Half Human, The H-Man, Battle in Outer Space, The X from Outer Space, Latitude Zero, Gorgo, Reptilicus, It Came from Beneath the Sea, 20 Million Miles to Earth, Big Man Japan, The Mighty Kong, Kong: King of Atlantis, Kong: Return to the Jungle sowie die Serien Ultraseven (49 Folgen) und Kong: The Animated Series (40 Folgen).
 - Quellen für 23 bisher leere Einträge, darunter King Kong (1933), Son of Kong, Mighty Joe Young, Them!, Gappa, Yongary, die Daimajin-Fortsetzungen, King Kong (1976, 1986, 2005), Ultraman: Rising, Gamera vs. Jiger, Gamera: Super Monster und sechs Godzilla-Kurzfilme.
