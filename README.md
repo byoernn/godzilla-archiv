@@ -33,6 +33,14 @@ Für die Ergänzungen wurden 129 MP4-Quellen auf archive.org und fünf Bilibili-
 
 Diese Regel gilt seit dem Abschnitt „Fassungen und neue Titel“ nicht mehr. Die neue Regel steht dort.
 
+## Neue Quellen für offene Filme am 28.12.2026
+
+- Neu mit Quelle: The Host (koreanisch, ohne UT), Pacific Rim (englisches Original), Fest Godzilla II: Tokyo Vanishing (mit eigenen englischen und deutschen UT), Monarch: Legacy of Monsters S1 Folgen 1–3 und 7–10 (MKV mit englischem Ton und englischen UT).
+- Nicht mehr „UT offen“: The Beast from 20,000 Fathoms (englisches Original in 1080p), Troll (MKV mit norwegischem Originalton und englischen UT), Yongary (koreanisches 48-Minuten-Fragment als MKV mit englischen UT).
+- Geprüft und verworfen: spanische Uploads von Singular Point, Pacific Rim: The Black und Troll (nur spanischer Ton), Kinomitschnitte von Pacific Rim und Minus Zero, Trailer und Ausschnitte.
+- Weiter ohne Quelle: Kong: Skull Island, Cloverfield (nur Pluto TV), Pacific Rim: Uprising, Rampage sowie Folgen von Singular Point, Monarch, Skull Island, Pacific Rim: The Black, Gamera Rebirth und Ultraseven.
+- Weiter ohne Originalton mit UT: Gamera vs. Viras, Gamera vs. Jiger, Gamera: Super Monster, Return of Daimajin, Wrath of Daimajin, Godzilla Minus Zero.
+
 ## Anime-Trilogie und Fest-Kurzfilme am 28.12.2026
 
 - Korrigiert: Die 1080p-Fassungen der Anime-Trilogie (Planet of the Monsters, City on the Edge of Battle, The Planet Eater) haben eingebrannte englische Untertitel. Sie stehen jetzt als JP · EN-SUB an erster Stelle.
