@@ -92,6 +92,18 @@ function addPlatform(id,platform,videoId,lang,pic,note,width,height) {
   film.sources.push({platform,videoId,external:true,embed:!!PLATFORMS[platform].embed,lang,pic,tracks:[],
     width,height,note:platform+(note?' · '+note:'')});
 }
+// Ohne Quelle führt der Eintrag zu einer Websuche in einem neuen Tab.
+function searchLink(f) {
+  const series = f.ep && window.FILMS.find(s=>s.id===f.id && s.episodes);
+  const title = f.title.replace(/\s*\(gesperrt\)/,'');
+  const q = series ? `${series.title} ${title} stream` : `${title} ${f.year} stream`;
+  return 'https://www.ecosia.org/search?q='+encodeURIComponent(q);
+}
+// Link-Attribute für Liste, Karte und Folgen.
+function entryHref(f,p) {
+  if (f.sources.length || f.episodes) return `href="${esc(playbackLink(f,p))}"`;
+  return `href="${esc(searchLink(f))}" target="_blank" rel="noopener" title="Bei Ecosia suchen"`;
+}
 function episodeName(ep) { return ep.code+' · '+ep.title; }
 function formatMatches(f,filters) {
   const sources=f.sources.filter(s=>(!filters.has('play') || !s.external) && (!filters.has('color') || s.pic==='color'));

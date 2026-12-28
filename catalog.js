@@ -30,7 +30,7 @@ function matches(f) {
 }
 function badges(f) {
   const {langs,pics} = availability(f);
-  if (!f.sources.length) return '<span class="b pending">Quelle offen</span>';
+  if (!f.sources.length) return '<span class="b pending">Quelle offen</span><span class="b platform">Ecosia-Suche ↗</span>';
   const labels = langTags(f).map(t=>[tagClass(t),t]);
   if (needsSubtitles(f)) labels.unshift(['pending','UT offen']);
   if (pics.has('color')) labels.push(['color','Colorized']);
@@ -46,9 +46,8 @@ function card(f,p) {
   if(f.episodes) return '<li>'+seriesCard(f,p)+'</li>';
   const thumb = filmThumb(f);
   const title = esc(f.title);
-  const link = playbackLink(f,p);
   const meta = [alternatives.has(f.id) ? 'Alternative US-Fassung' : '',paths[f.path]?.[0],f.title_ja].filter(Boolean).join(' · ');
-  return `<li><a class="film" href="${esc(link)}">
+  return `<li><a class="film" ${entryHref(f,p)}>
     <div class="yr">${f.year}</div>
     ${thumb ? `<img class="th" alt="" loading="lazy" src="${esc(thumb)}">` : '<div class="th placeholder">怪獣</div>'}
     <div><h2>${title}</h2><div class="sub">${esc(meta)}</div>

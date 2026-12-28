@@ -33,6 +33,12 @@ Für die Ergänzungen wurden 129 MP4-Quellen auf archive.org und fünf Bilibili-
 
 Diese Regel gilt seit dem Abschnitt „Fassungen und neue Titel“ nicht mehr. Die neue Regel steht dort.
 
+## Websuche und zweiter Suchlauf am 28.12.2026
+
+- Einträge und Folgen ohne Quelle öffnen in Liste, Kaiju-Karte und Folgenliste eine Ecosia-Suche in einem neuen Tab. Gesucht wird nach Titel, Jahr und „stream“, bei Folgen nach Serie, Folgentitel und „stream“. Die Anschauen-Seite zeigt dafür einen Knopf „Bei Ecosia suchen“. Die Suche zeigt auch kostenpflichtige Angebote.
+- Zweiter Suchlauf auf Odysee, PeerTube und Dailymotion mit Alternativtiteln (japanische und US-Titel). Neu: Gamera vs. Viras als US-Fassung „Destroy All Planets“ auf vier Plattformen. Der Film steht damit auf „UT offen“ statt „Quelle offen“.
+- Für die neueren Hollywood-Filme (Pacific Rim, Kong: Skull Island, Cloverfield, Rampage) und The Host gibt es keine passenden freien Uploads. Wikimedia Commons hat zu den Filmen nur Trailer.
+
 ## Weitere Plattformen und Bildqualität am 28.12.2026
 
 - Odysee und PeerTube sind als neue Plattformen eingebunden. Beide laufen wie Dailymotion eingebettet auf der Seite. Gesucht wurde über die öffentlichen Suchschnittstellen (Odysee Lighthouse, PeerTube Sepia Search) und die Dailymotion-API, für alle 118 Filme und Kurzfilme.

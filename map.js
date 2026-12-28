@@ -13,8 +13,9 @@ function station(f,p) {
   const optional = alternatives.has(f.id);
   const intro = independent || order.length===1;
   const label = optional ? 'US-Umschnitt' : intro ? 'Einzeln' : idx===0 ? 'Einstieg' : (idx+1)+' / '+order.length;
-  const href=playbackLink(f,p);
-  const source = !f.sources.length ? 'Quelle offen' : f.sources.every(s=>s.external) ? (f.sources[0].platform ? f.sources[0].platform+' ↗' : 'MKV') : needsSubtitles(f) ? 'UT offen' : '';
+  const href=f.sources.length||f.episodes ? playbackLink(f,p) : searchLink(f);
+  const newTab=href===searchLink(f) ? ' target="_blank" rel="noopener"' : '';
+  const source = !f.sources.length ? 'Quelle offen · Suche ↗' : f.sources.every(s=>s.external) ? (f.sources[0].platform ? f.sources[0].platform+' ↗' : 'MKV') : needsSubtitles(f) ? 'UT offen' : '';
   const context = {
     'amoeba':'Kamoebas · später in Tokyo S.O.S.',
     'return-of-godzilla-1984':'Weiter ab Godzilla (1954)',
@@ -25,7 +26,7 @@ function station(f,p) {
     'godzilla-1985':'Variante von The Return of Godzilla (1984)'
   }[f.id];
   return `<a id="stop-${f.id}" class="station track${lane(f)} ${optional?'alternate':idx===0||intro?'origin':''}"
-    href="${esc(href)}" title="${esc(note)}"><i aria-hidden="true"></i>
+    href="${esc(href)}"${newTab} title="${esc(note)}"><i aria-hidden="true"></i>
     <small>${f.kind==='Kurzfilm'?'Kurzfilm · ':''}${esc(name.split(' · Einzel')[0])} · ${label}</small>
     <strong>${esc(f.title)}</strong>
     ${context ? '<span>'+esc(context)+'</span>' : ''}${source?'<em>'+source+'</em>':''}</a>`;

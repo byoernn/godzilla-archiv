@@ -259,7 +259,7 @@ function updateUrl() {
 if (film.sources.length) render();
 else {
   for (const el of document.querySelectorAll('.controls,#mode,#open,#dl')) el.hidden = true;
-  document.getElementById('player').innerHTML = '<div class="external"><strong>Original mit Untertiteln noch offen</strong><p>Eine direkt abspielbare Fassung mit Originalton und Untertiteln ist bisher nicht bestätigt. Der Eintrag bleibt zur Orientierung im Archiv.</p></div>';
+  document.getElementById('player').innerHTML = `<div class="external"><strong>Quelle offen</strong><p>Für diesen Eintrag ist noch keine freie Quelle bestätigt. Die Websuche zeigt aktuelle Angebote, auch kostenpflichtige.</p><a class="btn primary" target="_blank" rel="noopener" href="${esc(searchLink(film))}">Bei Ecosia suchen ↗</a></div>`;
 }
 </script>
 </body>

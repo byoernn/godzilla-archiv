@@ -47,5 +47,9 @@ const platformSources = [
   ["gamera", "Dailymotion", "x8d9sna", "dub", "orig", "", 1280, 720],
   ["gamera", "Dailymotion", "x294qne", "dub", "orig", "US-Fassung „Gammera the Invincible“", 320, 240],
   ["yongary", "Dailymotion", "x292mpw", "dub", "orig", "", 320, 240],
+  ["viras", "Odysee", "Destroy-All-Planets-(1969):79cde7859ef7e50572e6316b6de13ea77c2a43c0", "dub", "orig", "„Destroy All Planets“ · US-Fassung", 640, 480],
+  ["viras", "Odysee", "325-Destroy-All-Planets-1968:89fe87b34b34b74734d3d7edb6f65cd8b0dfeada", "dub", "orig", "„Destroy All Planets“ · US-Fassung", 640, 480],
+  ["viras", "Dailymotion", "xb1igdm", "dub", "orig", "„Destroy All Planets“ · US-Fassung", 640, 480],
+  ["viras", "Dailymotion", "x9me4w2", "dub", "orig", "„Destroy All Planets“ · US-Fassung", 640, 480],
 ];
 for (const row of platformSources) addPlatform(...row);

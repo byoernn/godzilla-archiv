@@ -28,12 +28,12 @@ function seriesCard(f,p,map=false) {
     const batch=episodes.filter(e=>e.season===season);
     const list=batch.map(ep=>{
       const guest=episodeCast[f.id]?ep.cast.slice(f.id==='ultra-q'?0:1).join(' · '):'';
-      const flags=ep.sources.length ? langTags(ep) : ['Quelle offen'];
+      const flags=ep.sources.length ? langTags(ep) : ['Quelle offen · Ecosia-Suche ↗'];
       if (ep.sources.length && needsSubtitles(ep)) flags.unshift('UT offen');
       if (ep.sources.some(s=>s.pic==='color')) flags.push('Colorized');
       if (bestQuality(ep)) flags.push(bestQuality(ep));
       if (ep.sources[0]?.platform) flags.push(ep.sources[0].platform+(PLATFORMS[ep.sources[0].platform].embed?'':' ↗'));
-      return `<a id="episode-${f.id}-${ep.ep}" class="episode" href="${esc(playbackLink(ep,p))}">
+      return `<a id="episode-${f.id}-${ep.ep}" class="episode" ${entryHref(ep,p)}>
         <b>${ep.code}</b><span>${esc(ep.title)}</span>
         ${guest?'<strong>'+esc(guest)+'</strong>':''}
         <small class="${ep.sources.length?'':'missing'}">${flags.join(' · ')}</small></a>`;
